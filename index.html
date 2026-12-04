@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алексей Брущенко · Портфолио</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a game's loading screen and menus — bright, confident, sells a person who ships products.
+   IDEA: the CV as a game: HUD, perks, player profile with tabs, level-up path that forks into skill branches, level select.
+   PICTURE: his GTA-style portrait on a neon street; live gameplay in Android / iPhone frames on each game's own world.
+   COLOUR and TYPE: sunset pink + teal + gold over night scenes from his own art; Russo One + Manrope.
+   LAYOUT: hero → benefit → player profile (tabs) + CTA → path → branches → level select → START; blocks fly in on scroll. */
+:root{color-scheme:dark;--ink:#fff;--mute:#cfc6e4;--night:#120c1f;--panel:rgba(22,14,40,.86);--line:rgba(255,255,255,.16);
+ --pink:#ff4fa3;--teal:#2de2d0;--gold:#ffc23d;--violet:#9b7bff;--orange:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+html[data-lang=ru] .en,html[data-lang=en] .ru{display:none!important}
+h1,h2,h3,h4{font-family:"Russo One",Manrope,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,54px);text-shadow:3px 3px 0 #000}
+h2 b{color:var(--pink);font-weight:400}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px);background:var(--night) center/cover no-repeat}
+.band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,31,.94),rgba(18,12,31,.72) 40%,rgba(18,12,31,.94))}
+.band>.wrap{position:relative}
+.sub{color:var(--mute);margin:14px 0 0;max-width:48em;font-size:17px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;box-shadow:3px 3px 0 #000;flex:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(18,12,31,.94);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font:15px "Russo One",sans-serif;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--pink);display:grid;place-items:center;font-style:normal;color:#fff;box-shadow:3px 3px 0 #000}
+.links{display:flex;gap:20px}
+.links a{text-decoration:none;font-weight:800;font-size:15px;padding:6px 0;color:var(--c);position:relative;text-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--c);transform:scaleX(0);transition:transform .25s}
+.links a:hover::after{transform:none}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:14px}
+.lang-btn b{font-weight:800;min-width:22px;text-align:center}
+.lang-btn:hover,.lang.on .lang-btn{border-color:var(--teal);color:var(--teal)}
+.lang-menu{display:none;position:absolute;right:0;top:46px;min-width:190px;margin:0;padding:6px;list-style:none;background:#1a1130;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px #000;z-index:40}
+.lang.on .lang-menu{display:block;animation:pop .25s ease}
+.lang-menu li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px}
+.lang-menu li:hover,.lang-menu li:focus{background:rgba(45,226,208,.14);outline:none}
+.lang-menu li[aria-selected=true]{color:var(--teal)}
+.lang-menu li small{color:var(--mute);font-weight:800}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;background-image:url(media/bg/b2.webp)}
+.hero::before{background:linear-gradient(90deg,rgba(18,12,31,.95) 0,rgba(18,12,31,.78) 45%,rgba(18,12,31,.35)),linear-gradient(0deg,var(--night) 0,transparent 30%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center;width:100%}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.roles>span{font-weight:800;font-size:13px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid currentColor}
+.hero h1{font-size:clamp(36px,5.6vw,74px);text-shadow:4px 4px 0 #000}
+.tagline{display:block;font:clamp(16px,1.6vw,21px) "Russo One",sans-serif;color:var(--gold);margin-top:16px;text-shadow:2px 2px 0 #000}
+.name{display:block;font:clamp(18px,1.9vw,24px) "Russo One",sans-serif;color:var(--teal);margin-top:6px;text-shadow:2px 2px 0 #000}
+.lead{font-size:clamp(17px,1.5vw,19px);max-width:34em;margin:20px 0 28px;color:#efe9fb}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;margin-bottom:30px}
+.hud div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px}
+.hud div:nth-child(2){border-left-color:var(--teal)}.hud div:nth-child(3){border-left-color:var(--gold)}.hud div:nth-child(4){border-left-color:var(--violet)}
+.hud b{display:block;font:clamp(20px,2.2vw,30px)/1.1 "Russo One",sans-serif}
+.hud small{display:block;font-size:13px;color:var(--mute);line-height:1.35;margin-top:4px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--pink);color:#fff;font:16px "Russo One",sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:4px 4px 0 #000;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.btn.alt{background:var(--teal);color:#0b0715}.btn.gold{background:var(--gold);color:#0b0715}
+.btn.ghost{background:rgba(255,255,255,.08);border:1.5px solid var(--line);box-shadow:none}
+.btn.big{min-height:60px;padding:0 30px;font-size:18px}
+.card-photo{position:relative;transform:rotate(3deg);background:#fff;padding:12px 12px 56px;border-radius:6px;box-shadow:12px 16px 0 rgba(0,0,0,.55);max-width:400px;justify-self:center;margin:0}
+.card-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.card-photo figcaption{position:absolute;left:16px;right:16px;bottom:12px;color:#120c1f;font:20px "Russo One",sans-serif;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-photo figcaption em{font:800 12px Manrope,sans-serif;font-style:normal;color:#fff;background:var(--pink);padding:4px 8px;border-radius:6px;white-space:nowrap}
+
+/* benefit */
+#benefit{background-image:url(media/bg/b5.webp)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:36px}
+.perk{padding:24px}
+.perk .ic{margin-bottom:16px}
+.perk h3{font-size:21px;margin-bottom:10px}
+.perk p{margin:0;color:var(--mute);font-size:15.5px}
+.morebtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer}
+.morebtn:hover{border-color:var(--gold);color:var(--gold)}
+.morebtn i{font-style:normal;font-size:17px;line-height:1;transition:transform .25s}
+.morebtn[aria-expanded=true] i{transform:rotate(45deg)}
+.fold{display:none}
+.morebtn[aria-expanded=true]+.fold{display:block;animation:pop .35s ease both}
+.perk .fold{margin-top:12px}
+.lv ul.fold{margin-top:8px}
+.pl-list{margin:0;padding:0;list-style:none;color:#ddd5ef;font-size:15px}
+.pl-list li{position:relative;padding-left:20px;margin:6px 0}
+.pl-list li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--gold)}
+.win{margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(120deg,rgba(45,226,208,.16),rgba(155,123,255,.12));border:1px solid rgba(45,226,208,.35);font-size:15px;color:#fff}
+.win b{display:block;font:13px "Russo One",sans-serif;color:var(--teal);margin-bottom:4px;letter-spacing:.02em}
+.res{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-weight:800;font-size:14px;color:var(--gold)}
+
+/* profile */
+#profile{background-image:url(media/bg/b1.webp)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:rgba(18,12,31,.8);color:#fff;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0b0715;box-shadow:3px 3px 0 #000}
+.ptabs{margin-top:28px}
+.pbody{margin-top:22px}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.stag>.x{}
+.stag>*:nth-child(2){animation-delay:.06s}.stag>*:nth-child(3){animation-delay:.12s}.stag>*:nth-child(4){animation-delay:.18s}.stag>*:nth-child(5){animation-delay:.24s}.stag>*:nth-child(6){animation-delay:.3s}.stag>*:nth-child(7){animation-delay:.36s}
+.attrs{columns:3 320px;column-gap:12px}
+.attrs>.attr{break-inside:avoid;margin-bottom:12px}
+.attr{width:100%;text-align:left;color:#fff;cursor:pointer;padding:16px 18px;display:block;transition:border-color .2s,transform .2s}
+.attr:hover{border-color:rgba(255,194,61,.6);transform:translateY(-2px)}
+.attr .hd{display:flex;gap:14px;align-items:center}
+.attr .ic{width:42px;height:42px}
+.attr h3{font-size:17px}
+.attr .gain{display:block;font:800 13px Manrope,sans-serif;color:var(--gold);margin-top:4px}
+.attr .pl{margin-left:auto;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font:20px/1 Manrope,sans-serif;transition:transform .25s;flex:none}
+.attr[aria-expanded=true] .pl{transform:rotate(45deg);background:var(--gold);color:#0b0715;border-color:var(--gold)}
+.attr ul{display:none;margin:14px 0 2px;padding:12px 0 0 0;border-top:1px dashed var(--line);list-style:none;font-size:15px;color:#ece6f8}
+.attr[aria-expanded=true] ul{display:block;animation:pop .35s ease both}
+.attr li{position:relative;padding-left:20px;margin:7px 0}
+.attr li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:var(--c,var(--teal))}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.slot{padding:22px}
+.slot h3{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.slot h3>i{width:12px;height:12px;border-radius:3px;transform:rotate(45deg);flex:none}
+.items{display:flex;flex-wrap:wrap;gap:7px}
+.item{font-weight:700;font-size:14px;padding:7px 11px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.note-card{padding:14px 18px;margin-bottom:14px;color:#ece6f8;font-size:15px;border-left:4px solid var(--teal)}
+.doc{display:flex;gap:16px;align-items:flex-start}
+.doc h3{margin:2px 0 6px}
+.doc p{margin:0;color:var(--mute);font-size:15px}
+.cta-band{margin-top:34px;padding:clamp(20px,3vw,32px);display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1.5px solid rgba(255,194,61,.55);background:linear-gradient(120deg,rgba(255,79,163,.28),rgba(22,14,40,.92) 45%,rgba(45,226,208,.22))}
+.cta-band h3{font-size:clamp(22px,2.6vw,32px);text-shadow:3px 3px 0 #000}
+.cta-band p{margin:8px 0 0;color:#ece6f8;max-width:38em}
+
+/* path */
+#path{background-image:url(media/bg/b8.webp)}
+.lvpath{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr);align-items:start;margin-top:36px}
+.lv{padding:24px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;font:15px "Russo One",sans-serif;color:#0b0715;background:var(--gold);padding:6px 12px;border-radius:10px;box-shadow:3px 3px 0 #000}
+.lv h3{font-size:21px;margin:18px 0 4px}
+.time{color:var(--mute);font-weight:700;font-size:14px}
+.lv ul{margin:14px 0 0;padding-left:18px;color:#e7e0f5;font-size:15px}
+.lv li{margin:6px 0}
+.lv li b{color:var(--teal);font-weight:800}
+.xp{position:relative;height:14px;border-radius:8px;background:rgba(255,255,255,.12);margin-top:18px;display:flex}
+.xp i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--violet),var(--pink));transition:width 1.4s cubic-bezier(.2,.8,.2,1) .4s}
+.xp.open-end i{border-radius:8px 0 0 8px}
+.in .xp i{width:var(--w)}
+.xpl{display:flex;justify-content:space-between;gap:10px;margin-top:7px;font-size:12px;font-weight:800;color:var(--mute)}
+.xpl .ok{color:var(--teal)}.xpl .nx{color:var(--gold)}
+.more{position:absolute;right:0;top:0;height:100%;width:calc(100% - var(--w));min-width:28px;border:1.5px dashed rgba(45,226,208,.9);border-left:0;border-radius:0 8px 8px 0;background:linear-gradient(90deg,rgba(155,123,255,.45),rgba(45,226,208,.45));cursor:pointer;color:#fff;font:800 11px/1 Manrope,sans-serif;padding:0;animation:barglow 2.2s ease-in-out infinite}
+.more:hover{animation-duration:1s}
+@keyframes barglow{0%,100%{box-shadow:0 0 0 0 rgba(45,226,208,0),0 0 0 0 rgba(155,123,255,0)}50%{box-shadow:0 0 12px 2px rgba(45,226,208,.75),0 0 22px 4px rgba(155,123,255,.45)}}
+.lock::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,194,61,.6),rgba(255,194,61,0) 65%);opacity:0;animation:breathe 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{0%,100%{opacity:0;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+.bubble{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(255,194,61,.12);border:1px solid rgba(255,194,61,.45);font-size:15px;color:#fff4d6}
+.bubble.on{display:block;animation:pop .4s ease}
+.gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--gold);align-self:center}
+.gate .arr{font:22px "Russo One",sans-serif;opacity:.8}
+.gate.down{margin:26px auto 0}.gate.down .arr{transform:rotate(90deg)}
+.lock{width:44px;height:52px;position:relative}
+.lock svg{position:relative;width:100%;height:100%;overflow:visible;display:block}
+.gate .lock::before,.node.open .lock::before{display:none}
+.lock .shackle{transform-origin:34px 26px;transition:transform .5s cubic-bezier(.3,1.8,.5,1) .15s}
+.lock .sparks{transform-origin:24px 32px;opacity:0}
+.gate.open .lock svg,.node.open .lock svg{animation:unlock .7s ease}
+.gate.open .shackle,.node.open .shackle{transform:translateY(-8px) rotate(30deg)}
+.gate.open .sparks,.node.justopen .sparks{animation:burst .8s ease-out .2s}
+@keyframes unlock{0%{transform:none}30%{transform:translateY(-6px) scale(1.18) rotate(-8deg)}60%{transform:scale(.96) rotate(5deg)}100%{transform:none}}
+@keyframes burst{0%{opacity:1;transform:scale(.55)}100%{opacity:0;transform:scale(1.55)}}
+@keyframes shake{20%,60%{transform:rotate(-12deg)}40%,80%{transform:rotate(12deg)}}
+
+/* branches */
+.branches-head{margin-top:20px;text-align:center}
+.branches-head h3{font-size:clamp(26px,3.2vw,38px);text-shadow:3px 3px 0 #000}
+.branches-head .sub{margin-inline:auto}
+.fork{position:relative;height:46px;margin-top:22px}
+.fork::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--gold);transform-origin:top;transform:scaleY(0);transition:transform .5s ease}
+.fork.in::before{transform:none}
+.tree{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;padding-top:36px}
+.tree::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:3px;background:linear-gradient(90deg,var(--pink),var(--teal),var(--gold),var(--violet));transform:scaleX(0);transition:transform .9s ease .45s}
+.tree.in::before{transform:none}
+.node{position:relative;padding:20px 18px;text-align:left;color:var(--ink);cursor:pointer;border:1.5px dashed rgba(255,194,61,.5);background:rgba(22,14,40,.9);border-radius:20px;transition:transform .2s,border-color .2s,box-shadow .2s;opacity:0;transform:translateY(30px)}
+.tree.in .node{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.9,.3,1.2),border-color .2s,box-shadow .2s}
+.tree.in .node:nth-child(1){transition-delay:1.1s}.tree.in .node:nth-child(2){transition-delay:1.2s}.tree.in .node:nth-child(3){transition-delay:1.3s}.tree.in .node:nth-child(4){transition-delay:1.4s}
+.node::after{content:"";position:absolute;top:-38px;left:50%;width:3px;height:38px;margin-left:-1.5px;background:var(--c)}
+.node:hover{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,194,61,.15),0 16px 30px -16px #000}
+.tree.in .node:hover{transform:translateY(-4px);transition-delay:0s}
+.node .lock{width:40px;height:48px;margin-bottom:12px}
+.node h4{font-size:17px;margin-bottom:6px;color:var(--c)}
+.node p{margin:0;font-size:14px;color:var(--mute)}
+.node.open{border-style:solid;border-color:var(--c)}
+.node[aria-expanded=true]{background:rgba(45,226,208,.12)}
+.node.busy .lock{animation:shake .45s ease}
+@media(pointer:fine){.tree .node{cursor:none}}
+#key{position:fixed;left:0;top:0;width:58px;height:58px;pointer-events:none;z-index:80;display:none;transform-origin:4px 4px;will-change:transform}
+#key.on{display:block}
+#key svg{filter:drop-shadow(1.6px 0 0 #fff) drop-shadow(-1.6px 0 0 #fff) drop-shadow(0 1.6px 0 #fff) drop-shadow(0 -1.6px 0 #fff) drop-shadow(0 6px 8px rgba(0,0,0,.55))}
+.node .lock svg,.gate .lock svg{filter:drop-shadow(1.2px 0 0 #d9ccff) drop-shadow(-1.2px 0 0 #d9ccff) drop-shadow(0 1.2px 0 #d9ccff) drop-shadow(0 -1.2px 0 #d9ccff)}
+#key.turn svg{animation:turn .45s ease}
+@keyframes turn{40%{transform:rotate(-35deg) scale(.9)}}
+.modes{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.modes span{font-weight:700;font-size:13.5px;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+
+/* offer panel */
+.offer{display:none;margin-top:18px;padding:clamp(18px,3vw,32px);border-color:rgba(45,226,208,.5)}
+.offer.on{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.15)}
+.offer h3{font-size:clamp(22px,2.6vw,30px)}
+.offer .intro{color:#ece6f8;margin:10px 0 18px;max-width:52em}
+.direct{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.direct span{font-weight:700}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px;color:var(--mute)}
+input,select,textarea{font:16px Manrope,sans-serif;color:#fff;background:rgba(0,0,0,.35);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.note{font-size:13px;color:var(--mute)}
+.done{display:none;padding:16px;border-radius:14px;background:rgba(45,226,208,.12);border:1px solid rgba(45,226,208,.45);margin-top:14px}
+.done.on{display:block}
+.done .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fset{display:grid;gap:10px}
+.chk{flex-direction:row;align-items:center;gap:10px;font-size:14px;color:#ece6f8;cursor:pointer}
+.chk input{width:20px;height:20px;min-height:0;accent-color:var(--teal);margin:0}
+.rads{display:flex;gap:18px;flex-wrap:wrap}
+.lbl{font-weight:700;font-size:13.5px;color:var(--mute)}
+.boxes{display:flex;flex-wrap:wrap;gap:8px}
+.pill{flex-direction:row;cursor:pointer;position:relative;display:inline-flex}
+.pill input{all:unset;position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pill span{display:inline-block;padding:9px 13px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#ece6f8;font-size:14px;font-weight:700}
+.pill input:checked+span{background:var(--teal);color:#0b0715;border-color:var(--teal)}
+.pill input:focus-visible+span{outline:3px solid var(--teal);outline-offset:1px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+input[type=date]{color-scheme:dark}
+.hint{font-weight:500;font-size:12.5px;color:var(--mute);line-height:1.4}
+.err{color:#ff9fb8;font-weight:700;font-size:14px;min-height:1.2em}
+.copy{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:none;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+
+/* projects */
+#work{background-image:url(media/bg/b6.webp)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.solo{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;font-weight:700;font-size:15px;max-width:52em;border-radius:12px}
+.solo i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none;margin-top:7px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);color:#0b0715;border-color:var(--gold);box-shadow:3px 3px 0 #000}
+.lvl-box{position:relative;margin-top:14px;padding:0 56px}
+.strip-box{padding:0 56px}
+.lvl-box .side{top:calc(50% - 34px)}
+.lvls{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:14px 6px;margin:0;scroll-padding-left:6px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--gold) rgba(255,255,255,.08)}
+.lvls.drag,.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.lvls::-webkit-scrollbar,.strip::-webkit-scrollbar{height:6px}
+.lvls::-webkit-scrollbar-track,.strip::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:6px}
+.lvls::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:6px}
+.lvl{flex:none;scroll-snap-align:start;width:96px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0;text-align:center;font:700 12.5px/1.25 Manrope,sans-serif}
+.lvl img{width:78px;height:78px;border-radius:20px;display:block;margin:0 auto 8px;box-shadow:0 8px 18px -8px #000;transition:transform .2s,box-shadow .2s;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.lvl small{display:block;color:var(--mute);font-weight:700;font-size:11px;margin-top:2px}
+.lvl:hover img{transform:translateY(-4px)}
+.lvl-box.rv .lvl{opacity:0;transform:translateY(30px) scale(.6);transition:opacity .4s ease,transform .5s cubic-bezier(.2,.9,.3,1.5);transition-delay:calc(var(--j)*60ms + .2s)}
+.lvl-box.rv.in .lvl{opacity:1;transform:none}
+.lvl[aria-selected=true] img{box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--gold),0 10px 24px -6px rgba(255,194,61,.6);transform:translateY(-4px) scale(1.04)}
+.lvl:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:12px}
+.stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-top:6px;background:#000 center/cover no-repeat}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,22,.45),rgba(12,8,22,.8) 55%,rgba(12,8,22,.9))}
+.st-in{position:relative;padding:clamp(18px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center}
+.wide .st-in{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.info{display:flex;flex-direction:column;gap:16px}
+.st-in>.info{background:rgba(12,8,22,.66);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:clamp(16px,2vw,24px)}
+.info .top{display:flex;gap:16px;align-items:center}
+.info .top img{width:72px;height:72px;border-radius:18px;box-shadow:3px 3px 0 #000;flex:none;object-fit:cover}
+.info h3{font-size:clamp(26px,3vw,38px);text-shadow:3px 3px 0 #000}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px;background:rgba(45,226,208,.16);color:var(--teal);border:1px solid rgba(45,226,208,.35)}
+.tag.k{background:rgba(255,79,163,.18);color:#ffc0de;border-color:rgba(255,79,163,.45)}
+.tag.p{background:rgba(155,123,255,.18);color:#d9ccff;border-color:rgba(155,123,255,.45)}
+.info p{margin:0;color:#ece6f8;font-size:16px}
+.story{border-left:3px solid var(--gold);padding:10px 14px;background:rgba(255,194,61,.08);border-radius:0 12px 12px 0;font-size:15px;color:#fff1cf}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.feats li{font-size:13.5px;font-weight:700;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.role{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.role b{color:var(--gold);font-weight:800}
+.banner{width:100%;border-radius:14px;aspect-ratio:1024/500;object-fit:cover;display:block;box-shadow:0 14px 30px -14px #000}
+.droid{position:relative;background:#16161b;border-radius:26px;padding:22px 9px;box-shadow:0 0 0 2px #34343d inset,0 30px 60px -18px #000;width:clamp(210px,22vw,270px)}
+.droid::before{content:"";position:absolute;top:8px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2a2b33;box-shadow:0 0 0 2px #0d0d10}
+.droid::after{content:"";position:absolute;right:-4px;top:22%;width:4px;height:56px;border-radius:0 3px 3px 0;background:#2b2b33}
+.droid video{display:block;width:100%;aspect-ratio:9/20;object-fit:cover;border-radius:8px;background:#000}
+.droid.land{padding:9px 22px;width:100%}
+.droid.land::before{top:50%;left:8px;margin:-4px 0 0}
+.droid.land::after{right:auto;top:-4px;left:22%;width:56px;height:4px;border-radius:3px 3px 0 0}
+.droid.land video{aspect-ratio:20/9}
+.iphone{position:relative;width:clamp(220px,23vw,280px);padding:3px;border-radius:56px;background:linear-gradient(155deg,#5d6f8f 0%,#1f2a3d 18%,#3e4e6b 42%,#18212f 62%,#4b5c7b 82%,#27324a 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 0 2.5px rgba(0,0,0,.6),0 0 0 1px #0b1019,0 40px 70px -24px #000}
+.iphone::before,.iphone::after{content:"";position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#1a2232,#55668a,#1a2232)}
+.iphone::before{left:-3px;top:19%;height:30px;box-shadow:0 46px 0 0 #3b4a66,0 98px 0 0 #3b4a66}
+.iphone::after{right:-3px;top:27%;height:76px}
+.iphone .scr{position:relative;border-radius:53px;overflow:hidden;background:#020305;padding:7px}
+.iphone .scr::after{content:"";position:absolute;inset:0;border-radius:53px;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 28%,transparent 42%)}
+.iphone video{display:block;width:100%;aspect-ratio:1320/2866;object-fit:cover;border-radius:46px;background:#000}
+.mon{width:100%}
+.mon .scr{background:#16161b;border-radius:16px;padding:10px;box-shadow:0 0 0 2px #34343d inset,0 30px 60px -18px #000}
+.mon video{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:6px;background:#000}
+.mon .stand{width:22%;height:22px;margin:0 auto;background:linear-gradient(#2b2b33,#1a1a20);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.strip-wrap{position:relative;padding:0 clamp(18px,3vw,40px) clamp(18px,3vw,36px)}
+.strip-head{margin-bottom:12px}
+.strip-head h4{display:inline-block;font-size:17px;background:rgba(12,8,22,.75);border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:12px}
+.strip-box{position:relative}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:12px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--pink) rgba(255,255,255,.08)}
+.strip::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--teal),var(--pink));border-radius:6px}
+.strip img{flex:none;height:clamp(240px,26vw,340px);width:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;scroll-snap-align:start;box-shadow:0 12px 26px -12px #000;cursor:zoom-in;background:#222;user-select:none;-webkit-user-drag:none}
+.strip.tall img{aspect-ratio:1320/2866}
+.strip.book img{aspect-ratio:709/851;border-radius:6px}
+.strip.web img{aspect-ratio:2/1;height:clamp(180px,20vw,260px)}
+.side{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;border:0;background:rgba(18,12,31,.9);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 0 0 1.5px var(--line),0 8px 20px -6px #000;z-index:2;transition:opacity .2s,background .2s}
+.side:hover{background:var(--pink)}
+.side.l{left:0}.side.r{right:0}
+.side[disabled]{opacity:.35;cursor:default}
+.side[disabled]:hover{background:rgba(18,12,31,.9)}
+
+/* contact */
+#contact{background-image:url(media/bg/b3.webp);text-align:center}
+#contact::before{background:linear-gradient(180deg,var(--night),rgba(18,12,31,.6) 45%,rgba(18,12,31,.88))}
+.press{font-size:clamp(38px,7vw,88px);text-shadow:5px 5px 0 #000}
+.startbtn{font:inherit;color:var(--pink);background:none;border:0;padding:0 .1em;cursor:pointer;text-shadow:5px 5px 0 #000;animation:startpulse 1.8s ease-in-out infinite;display:inline-block}
+.startbtn:hover{color:var(--gold);animation-duration:.9s}
+@keyframes startpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.cards{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.cc{display:flex;align-items:center;gap:14px;padding:16px 20px;text-decoration:none;min-height:72px;text-align:left}
+.cc .ic{width:44px;height:44px}
+.cc small{display:block;color:var(--mute);font-size:13px}
+.cc b{font-size:17px}
+footer{background:#0b0715;color:var(--mute);text-align:center;font-size:13px;padding:22px 16px}
+.modal{position:fixed;inset:0;z-index:70;background:rgba(5,3,10,.86);display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.modal .box{width:min(560px,100%);padding:clamp(20px,3vw,32px);animation:pop .4s ease;text-align:left;position:relative}
+.modal h3{font-size:clamp(24px,3vw,32px);text-shadow:2px 2px 0 #000;margin-bottom:6px}
+.modal .opts{display:grid;gap:10px;margin-top:18px}
+.modal .opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
+.modal .opt:hover{border-color:var(--gold);background:rgba(255,194,61,.12)}
+.modal .opt i{width:14px;height:14px;border-radius:4px;transform:rotate(45deg);flex:none}
+.modal .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;color:#fff;font-size:20px;cursor:pointer}
+.lb{position:fixed;inset:0;background:rgba(5,3,10,.92);display:none;place-items:center;z-index:60;padding:20px}
+.lb.on{display:grid}
+.lb img{max-height:90vh;max-width:92vw;border-radius:12px}
+.lb button{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:14px;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+
+/* reveal */
+.rv{opacity:0;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.18);transition-delay:calc(var(--i,0)*120ms)}
+.rv[data-d=up]{transform:translateY(80px)}.rv[data-d=down],.rv[data-d=drop]{transform:translateY(-100px) scale(.92)}
+.rv[data-d=left]{transform:translateX(-120px)}.rv[data-d=right]{transform:translateX(120px)}
+.rv[data-d=zoom]{transform:scale(.7)}.rv[data-d=tilt]{transform:translateY(60px) rotate(-8deg)}
+.rv[data-d=flip]{transform:perspective(900px) rotateX(-65deg) translateY(50px);transform-origin:50% 0}
+.rv[data-d=spin]{transform:rotate(-10deg) scale(.75)}
+.rv.in{opacity:1;transform:none}
+.card-photo.rv.in{transform:rotate(3deg)}
+h2.rv{position:relative;padding-bottom:14px}
+h2.rv::after{content:"";position:absolute;left:0;bottom:0;width:min(180px,40%);height:5px;border-radius:3px;background:linear-gradient(90deg,var(--pink),var(--gold),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.9,.3,1) .45s}
+h2.rv.in::after{transform:none}
+.press.rv::after{left:50%;transform:translateX(-50%) scaleX(0)}.press.rv.in::after{transform:translateX(-50%)}
+.rv.in .ic{animation:icpop .6s cubic-bezier(.2,.9,.3,1.5) both;animation-delay:calc(var(--i,0)*120ms + .35s)}
+@keyframes icpop{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+@media(max-width:980px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .card-photo{max-width:300px;order:-1}
+ .lvpath{grid-template-columns:minmax(0,1fr)}
+ .lvpath .gate{padding:10px 0}.lvpath .gate .arr{transform:rotate(90deg)}
+ .st-in,.wide .st-in{grid-template-columns:minmax(0,1fr)}
+ .droid:not(.land),.iphone{margin:0 auto}
+ .tree{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:0}
+ .tree::before,.node::after{display:none}
+}
+@media(max-width:700px){
+ nav .wrap{flex-wrap:wrap;row-gap:6px}
+ .links{order:3;width:100%;overflow-x:auto;gap:16px;scrollbar-width:none}
+ .links a{flex:none;font-size:14px;padding:4px 0}
+ .hud{grid-template-columns:repeat(2,minmax(0,1fr))}
+ form{grid-template-columns:minmax(0,1fr)}
+ .tree{grid-template-columns:minmax(0,1fr)}
+ .side{display:none}
+ .lvl-box,.strip-box{padding:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.node{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#top"><i>AB</i><span class="ru">Алексей Брущенко</span><span class="en">Aleksei Brushchenko</span></a>
+ <div class="links">
+  <a href="#work" style="--c:var(--gold)"><span class="ru">Проекты</span><span class="en">Projects</span></a>
+  <a href="#benefit" style="--c:var(--pink)"><span class="ru">Выгода</span><span class="en">Benefit</span></a>
+  <a href="#profile" style="--c:var(--violet)"><span class="ru">Профиль</span><span class="en">Profile</span></a>
+  <a href="#path" style="--c:var(--teal)"><span class="ru">Опыт</span><span class="en">Experience</span></a>
+  <a href="#contact" style="--c:var(--orange)"><span class="ru">Контакты</span><span class="en">Contact</span></a>
+ </div>
+ <div class="lang" id="lang"><button class="lang-btn" id="langbtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h8M8 3v2M10 5c-.6 3.6-2.8 6.6-6 8M6 9c1 2 2.7 3.6 5 4.6"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg><b id="langcur">RU</b><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m6 9 6 6 6-6"/></svg></button><ul class="lang-menu" id="langmenu" role="listbox"></ul></div>
+</div></nav>
+
+<header id="top" class="band hero"><div class="wrap">
+ <div>
+  <div class="roles rv" data-d="down">
+   <span style="color:var(--pink)"><span class="ru">Геймдизайнер</span><span class="en">Game designer</span></span>
+   <span style="color:var(--violet)"><span class="ru">Креативный директор</span><span class="en">Creative director</span></span>
+   <span style="color:var(--gold)"><span class="ru">Продакт-менеджер</span><span class="en">Product manager</span></span>
+   <span style="color:var(--orange)"><span class="ru">Руководитель направления</span><span class="en">Head of production</span></span>
+   <span style="color:var(--teal)">AI-builder</span>
+  </div>
+  <h1 class="rv" data-d="left" style="--i:1"><span class="ru">Связываю идеи, людей и технологии в готовый продукт</span><span class="en">I connect ideas, people and technology into finished products</span>
+   <span class="tagline ru">Могу быть целой продуктовой командой в одном человеке</span><span class="tagline en">I can be a whole product team in one person</span>
+   <span class="name ru">Алексей Брущенко</span><span class="name en">Aleksei Brushchenko</span></h1>
+  <p class="lead rv" data-d="left" style="--i:2"><span class="ru">Придумываю игры и приложения с нуля, проектирую, собираю с помощью ИИ и довожу до релиза. Развиваю существующие продукты, выстраиваю процессы и связываю дизайн, разработку и цели бизнеса.</span><span class="en">I invent games and apps from scratch, design them, build them with AI and take them to release. I grow existing products, build processes and connect design, development and business goals.</span></p>
+  <div class="hud">
+   <div class="rv" data-d="drop" style="--i:3"><b><span data-count="5">5</span> <span class="ru">лет</span><span class="en">years</span></b><small class="ru">в мобильной разработке</small><small class="en">in mobile development</small></div>
+   <div class="rv" data-d="drop" style="--i:4"><b><span data-count="200">200</span>+</b><small class="ru">проектов с командами фрилансеров</small><small class="en">projects with freelance teams</small></div>
+   <div class="rv" data-d="drop" style="--i:5"><b><span data-count="100">100</span>+</b><small class="ru">проектов собрал сам с ИИ</small><small class="en">projects built solo with AI</small></div>
+   <div class="rv" data-d="drop" style="--i:6"><b class="ru">4&nbsp;часа –&nbsp;2&nbsp;дня</b><b class="en">4&nbsp;hours –&nbsp;2&nbsp;days</b><small class="ru">на небольшой проект с ИИ вместо недель и месяцев с фрилансерами</small><small class="en">for a small project with AI, instead of weeks or months with freelancers</small></div>
+  </div>
+  <div class="ctas rv" data-d="up" style="--i:7">
+   <a class="btn" href="#work">▶ <span class="ru">Смотреть проекты</span><span class="en">See projects</span></a>
+   <a class="btn alt" href="#benefit"><span class="ru">Чем я полезен</span><span class="en">How I can help</span></a>
+  </div>
+ </div>
+ <figure class="card-photo rv" data-d="tilt" style="--i:2">
+  <img src="media/photo.webp" alt="Алексей Брущенко / Aleksei Brushchenko">
+  <figcaption><span class="ru">Алексей</span><span class="en">Aleksei</span><em>LVL · Team Lead</em></figcaption>
+ </figure>
+</div></header>
+
+<section id="work" class="band"><div class="wrap">
+ <div class="head">
+  <div>
+   <h2 class="rv" data-d="left"><span class="ru">Выберите <b>уровень</b></span><span class="en">Select a <b>level</b></span></h2>
+   <div class="solo panel rv" data-d="left" style="--i:1"><i></i><span class="ru">Это лишь часть моих проектов, чтобы показать разнообразие. Каждый из них я придумал, задизайнил, разработал и подготовил к публикации сам. Многие делались сразу для Android и iOS.</span><span class="en">This is just a sample of my projects to show the range. I invented, designed, built and prepared each of them for release myself. Many were made for both Android and iOS.</span></div>
+  </div>
+  <div class="chips rv" data-d="right" role="group" aria-label="Filter" id="chips"></div>
+ </div>
+ <div class="lvl-box rv" data-d="up"><button class="side l" data-lv="-1" aria-label="Back">‹</button><div class="lvls" id="lvls" role="tablist" aria-label="Projects"></div><button class="side r" data-lv="1" aria-label="Next">›</button></div>
+ <div class="rv" data-d="up" style="--i:1"><div class="stage" id="stage"></div></div>
+</div></section>
+
+<section id="benefit" class="band"><div class="wrap">
+ <h2 class="rv" data-d="left"><span class="ru">Ваша <b>выгода</b></span><span class="en">Your <b>benefit</b></span></h2>
+ <p class="sub rv" data-d="left" style="--i:1"><span class="ru">В этом разделе — то, что вы получите, если я буду в вашей команде.<br>Основа моего опыта — мобильная разработка, а принципы, на которых она держится, я уверенно переношу на новые задачи.</span><span class="en">This section shows what you get if I'm on your team.<br>My experience is rooted in mobile development, and I confidently carry its principles over to new challenges.</span></p>
+ <div class="perks" id="perks"></div>
+</div></section>
+
+<section id="profile" class="band"><div class="wrap">
+ <h2 class="rv" data-d="left"><span class="ru">Профиль <b>игрока</b></span><span class="en">Player <b>profile</b></span></h2>
+ <p class="sub rv" data-d="left" style="--i:1"><span class="ru">Характеристики, инвентарь и предыстория — всё о персонаже в одном месте.</span><span class="en">Stats, inventory and backstory: everything about the character in one place.</span></p>
+ <div class="tabs ptabs rv" data-d="up" role="tablist" id="ptabs"></div>
+ <div class="pbody" id="pbody"></div>
+ <div class="cta-band panel rv" data-d="zoom">
+  <div><h3><span class="ru">Подходит такой игрок в команду?</span><span class="en">Is this the player your team needs?</span></h3>
+  <p><span class="ru">Пригласите на собеседование или, если информации уже достаточно, сразу сделайте оффер.</span><span class="en">Invite me to an interview or, if you already know enough, make an offer right away.</span></p></div>
+  <div class="ctas"><button class="btn alt big" data-go="team:vac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg> <span class="ru">Пригласить на собеседование</span><span class="en">Invite to an interview</span></button><button class="btn big" data-go="team:offer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8z"/></svg> <span class="ru">Сделать оффер</span><span class="en">Make an offer</span></button></div>
+ </div>
+</div></section>
+
+<section id="path" class="band"><div class="wrap">
+ <h2 class="rv" data-d="left"><span class="ru">Путь <b>прокачки</b></span><span class="en">Level-up <b>path</b></span></h2>
+ <p class="sub rv" data-d="left" style="--i:1"><span class="ru">Пять лет в компании мобильной разработки: от создателя проектов до руководителя направления (Team Lead). Брал на себя тяжёлые задачи и новые направления, не перекладывал своё на других и при этом делегировал и распределял обязанности. Продолжал делать проекты сам. Конвертирую ошибки в опыт, регулярно стремлюсь улучшать качество работы и упрощать процессы, чтобы создавать лучший результат.</span><span class="en">Five years at a mobile development company: from project creator to head of direction (Team Lead). I took on the heavy tasks and new directions, never pushed my own work onto others, and still delegated and distributed responsibilities. I kept building projects myself. I turn mistakes into experience and constantly work to raise quality and simplify processes to create the best result.</span></p>
+ <div class="lvpath" id="lvpath"></div>
+ <div class="gate down" aria-hidden="true"><div class="lock" id="lockdown"></div><span class="arr">➜</span></div>
+ <div id="branches">
+  <div class="branches-head">
+   <h3 class="rv" data-d="zoom"><span class="ru">Откройте новую ветку</span><span class="en">Unlock a new branch</span></h3>
+   <p class="sub rv" data-d="up" style="--i:1"><span class="ru">Следующий уровень я хочу открыть вместе с вами. Выберите ветку и вскройте замок.</span><span class="en">I want to unlock the next level together with you. Pick a branch and crack the lock.</span></p>
+  </div>
+  <div class="fork" id="fork"></div>
+  <div class="tree" id="tree" aria-label="Branches"></div>
+  <div class="offer panel" id="offer" role="region" aria-live="polite"></div>
+  <div class="modes rv" data-d="up"><span class="ru">Удалённо</span><span class="en">Remote</span><span class="ru">Готов к релокации</span><span class="en">Open to relocation</span><span class="ru">Трудовой договор</span><span class="en">Employment contract</span><span class="ru">Высшее образование</span><span class="en">Higher education</span><span class="ru">Диплом с апостилем</span><span class="en">Apostilled diploma</span><span class="ru">Проекты и партнёрство</span><span class="en">Projects & partnership</span></div>
+ </div>
+</div></section>
+
+
+
+<section id="contact" class="band"><div class="wrap">
+ <h2 class="press rv" data-d="zoom"><span class="ru">Нажмите</span><span class="en">Press</span> <button class="startbtn" id="startbtn">START</button></h2>
+ <p class="sub rv" data-d="up" style="--i:1;margin-inline:auto"><span class="ru">Ищете геймдизайнера или креативного директора? Человека, который придумает игру или приложение, соберёт каркас для команды и будет вести продукт дальше? Или того, кто поможет развивать уже существующий проект? Давайте поговорим.</span><span class="en">Looking for a game designer or creative director? Someone to invent a game or app, build the framework for a team and lead the product onward? Or someone to grow a product you already have? Let's talk.</span></p>
+ <div class="cards">
+  <a class="cc panel rv" data-d="left" style="--i:2" href="https://t.me/Brushch_GA" target="_blank" rel="noopener">
+   <span class="ic" style="background:#27a7e7"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.4 13.6l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.9-4.4Z"/></svg></span>
+   <span><small>Telegram</small><b>@Brushch_GA</b></span></a>
+  <div class="cc panel rv" data-d="right" style="--i:3">
+   <span class="ic" style="background:var(--pink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+   <span><small>Email</small><b class="mail"></b></span>
+   <button class="copy" data-copy="mail"><span class="ru">Копировать</span><span class="en">Copy</span></button></div>
+ </div>
+</div></section>
+<footer>© 2026 <span class="ru">Алексей Брущенко</span><span class="en">Aleksei Brushchenko</span></footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="lkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".45" stop-color="#ffc23d"/><stop offset="1" stop-color="#c47400"/></linearGradient>
+ <linearGradient id="lkS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d93a3"/><stop offset=".4" stop-color="#f4f5f9"/><stop offset="1" stop-color="#7c8292"/></linearGradient>
+ <linearGradient id="kyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".45" stop-color="#ffc23d"/><stop offset="1" stop-color="#a86200"/></linearGradient>
+</defs></svg>
+<div id="key" aria-hidden="true"><svg viewBox="0 0 58 58" width="58" height="58">
+ <g stroke="#4a2c00" stroke-width="2.4" stroke-linejoin="round">
+  <path d="M4 4 L33 33" stroke-width="9" stroke-linecap="round"/>
+  <path d="M4 4 L33 33" stroke="url(#kyG)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M10 10l-6 6 3 3 6-6M17 17l-5 5 3 3 5-5" fill="url(#kyG)"/>
+  <circle cx="42" cy="42" r="12" fill="url(#kyG)"/>
+  <circle cx="42" cy="42" r="5" fill="#4a2c00" stroke="none"/>
+  <path d="M33 37l-4 4M37 33l4-4M47 51l3 3M51 47l3 3" stroke-linecap="round"/>
+ </g>
+ <path d="M7 5 L30 28" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+ <circle cx="38" cy="37" r="3" fill="#fff" opacity=".6"/>
+</svg></div>
+<div class="modal" id="startmodal" role="dialog" aria-modal="true" aria-labelledby="smt"><div class="box panel"><button class="x" id="smx" aria-label="Close">✕</button>
+ <h3 id="smt"><span class="ru">Что вы хотите предложить?</span><span class="en">What would you like to offer?</span></h3>
+ <p class="note"><span class="ru">Выберите вариант, и откроется короткая форма.</span><span class="en">Pick an option and a short form will open.</span></p>
+ <div class="opts" id="smopts"></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Preview"><button id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""></div>
+
+<script>
+{
+const FORM_ENDPOINT='',FORM_KEY='';
+const MAIL=['brushch98','gmail.com'].join('@');
+const TG='https://t.me/Brushch_GA';
+const html=document.documentElement;
+const L=()=>html.dataset.lang;
+const T=o=>`<span class="ru">${o.ru}</span><span class="en">${o.en}</span>`;
+const tx=o=>typeof o==='string'?o:o[L()];
+const icn=(c,p,sz)=>`<span class="ic" style="background:${c}"><svg width="${sz||24}" height="${sz||24}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
+const lockSvg=`<svg viewBox="0 0 48 56" aria-hidden="true"><g class="sparks" stroke="#ffe28a" stroke-width="2.6" stroke-linecap="round"><path d="M24 4v-6M24 60v6M-2 32h-6M50 32h6M5 13l-4-4M43 13l4-4M5 51l-4 4M43 51l4 4"/></g><path class="shackle" d="M14 27v-9a10 10 0 0 1 20 0v9" fill="none" stroke="url(#lkS)" stroke-width="6" stroke-linecap="round"/><rect x="5" y="25" width="38" height="29" rx="9" fill="#6b3f00"/><rect x="5" y="24" width="38" height="28" rx="9" fill="url(#lkB)"/><rect x="9" y="27" width="30" height="6" rx="3" fill="#fff" opacity=".35"/><circle cx="24" cy="37" r="4.2" fill="#5a3500"/><rect x="22.3" y="39" width="3.4" height="7.5" rx="1.7" fill="#5a3500"/></svg>`;
+document.querySelectorAll('.mail').forEach(e=>e.textContent=MAIL);
+document.getElementById('lockdown').innerHTML=lockSvg;
+
+const PERKS=[
+ {c:'var(--pink)',p:'<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3"/>',
+  t:{ru:'Продукт с нуля до стора',en:'Product from zero to store'},
+  b:[{ru:'Придумываю идею и прорабатываю механики',en:'Come up with the idea and work out mechanics'},{ru:'Прорабатываю дизайн продукта',en:'Design the product'},{ru:'Собираю продукт с помощью ИИ',en:'Build the product with AI'},{ru:'Готовлю его к публикации',en:'Prepare it for release'}],
+  w:{ru:'Меня не придётся учить с нуля: многие ошибки уже пройдены, а принципы понятны. Мне легче перенести этот опыт, предотвратить такие ошибки у вас и быстрее влиться в рабочие процессы.',en:'You won\'t have to teach me from scratch: many mistakes are already behind me and the principles are clear. It\'s easier for me to carry that experience over, prevent those mistakes on your side and get into your workflows faster.'},
+  r:{ru:'Собрал 100+ проектов самостоятельно с ИИ',en:'Built 100+ projects solo with AI'}},
+ {c:'var(--teal)',p:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  t:{ru:'Процессы, AI-пайплайн и инструменты',en:'Processes, AI pipeline and tools'},
+  b:[{ru:'Встроил ИИ-разработку и ИИ-дизайн в работу отдела: упростил, удешевил и ускорил производство',en:'Built AI development and AI design into the department\'s work: made production simpler, cheaper and faster'},{ru:'Создаю документацию к сложным и повторяющимся процессам, чтобы фиксировать и передавать опыт',en:'Write documentation for complex and recurring processes to capture and pass on experience'},{ru:'Создаю собственные инструменты, если они помогают решить проблемы в работе мне и коллегам',en:'Build my own tools when they help solve problems for me and my colleagues'}],
+  w:{ru:'Подхожу к работе с умом: сам нахожу решения и улучшаю процессы вокруг. На меня можно положиться.',en:'I approach work smartly: I find solutions myself and improve the processes around me. You can rely on me.'},
+  r:{ru:'Мои подходы и инструменты позволили делать казуальный проект или основу мидкора за дни вместо месяцев производства',en:'My approaches and tools made it possible to build a casual project or a midcore foundation in days instead of months of production'}},
+ {c:'var(--gold)',p:'<path d="M12 3 4 6v6c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+  t:{ru:'Производство и контроль качества',en:'Production and quality control'},
+  b:[{ru:'Создавал шаблоны ТЗ и описывал технические задания исполнителям',en:'Created spec templates and wrote technical specs for contractors'},{ru:'Мануально тестировал продукты',en:'Tested products manually'},{ru:'Следил за исполнением и сроками, инициировал автоматизацию проверок',en:'Tracked delivery and deadlines, initiated automated checks'},{ru:'Всегда ищу способы оптимизации рабочих процессов',en:'Always look for ways to optimize workflows'},{ru:'Сорванные сроки и ошибки превращал в правила, проверки и проработку новых подходов',en:'Turned missed deadlines and mistakes into rules, checks and new approaches'}],
+  w:{ru:'Не боюсь задавать вопросы и делать ошибки, слежу за качеством исполнения и превращаю опыт в базу знаний, на которой можно обучать коллег.',en:'I\'m not afraid to ask questions or make mistakes, I keep quality under control and turn experience into a knowledge base for training colleagues.'},
+  r:{ru:'200+ проектов с фрилансерами: параллельные задачи и большой поток',en:'200+ projects with freelancers: parallel tasks and a heavy flow'}},
+ {c:'var(--violet)',p:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/>',
+  t:{ru:'Работа с людьми',en:'Working with people'},
+  b:[{ru:'Нанимал и собеседовал',en:'Hired and interviewed'},{ru:'Обучал и наставлял',en:'Trained and mentored'},{ru:'Принимал и решения об увольнении',en:'Made dismissal decisions too'},{ru:'Вёл базу знаний в Confluence: новичку есть с чего начать, а инструкции всегда актуальны',en:'Kept a Confluence knowledge base: newcomers have a starting point and guides stay current'},{ru:'Следил за финансовыми показателями отдела и проводил ежеквартальные презентации по работе своего направления',en:'Tracked the department\'s financial metrics and gave quarterly presentations on my direction\'s work'}],
+  w:{ru:'Не просто исполнитель: нахожу язык с людьми и другими отделами, разбираюсь в их работе. Это ускоряет процессы и создаёт синергию.',en:'Not just a doer: I find common ground with people and other departments and learn how they work. That speeds things up and creates synergy.'},
+  r:{ru:'Вёл 2 отдела: 11 человек + 3–7 фрилансеров',en:'Led 2 departments: 11 people + 3–7 freelancers'}},
+ {c:'var(--orange)',p:'<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',
+  t:{ru:'Думаю целями бизнеса',en:'I think in business goals'},
+  b:[{ru:'Четыре года B2B-продаж в моём бэкграунде научили понимать, на чём бизнес зарабатывает',en:'Four years of B2B sales in my background taught me how a business makes money'},{ru:'Задаю правильные и неудобные вопросы',en:'Ask the right and the awkward questions'},{ru:'Не просто делаю свою работу: стараюсь, чтобы результат приносил пользу компании и по возможности увеличивал её доход',en:'Don\'t just do my job: I make sure the result benefits the company and, where possible, grows its revenue'}],
+  w:{ru:'Понимаю, зачем меня нанимают и с какими болями сталкивается бизнес, поэтому действую не только в своих интересах.',en:'I understand why I\'m hired and what pains the business faces, so I don\'t act only in my own interest.'},
+  r:{ru:'Решения под цели компании',en:'Solutions built around company goals'}},
+ {c:'#3fb6ff',p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  t:{ru:'Быстро — и вдолгую',en:'Fast — and for the long run'},
+  b:[{ru:'Некоторые проекты шли по полгода: менялись требования, приходилось глубже погружаться в тему',en:'Some projects ran for half a year: requirements changed and I had to dig deeper'},{ru:'Свои проекты поддерживаю и дорабатываю спустя годы: настольную игру Survival Racing довёл до конца спустя несколько лет',en:'I support and refine my own projects years later: I finished my board game Survival Racing several years after starting it'},{ru:'Быстро переключаюсь: вёл дизайн и разработку параллельно в среднем с 6–8 фрилансерами, одновременно выполняя задачи руководителя отдела',en:'Switch fast: ran design and development in parallel with 6–8 freelancers on average while handling my department head duties'}],
+  w:{ru:'Проверенный опыт: подстраиваюсь под задачу, держу нагрузку и знаю, как не перегореть, будь то длинный проект или поток коротких.',en:'Proven experience: I adapt to the task, handle the load and know how not to burn out, whether it\'s a long project or a stream of short ones.'},
+  r:{ru:'Поддержка и развитие продукта',en:'Product support and growth'}}
+];
+
+document.getElementById('perks').innerHTML=PERKS.map((p,i)=>`<div class="perk panel rv" data-d="flip" style="--i:${i%3}">${icn(p.c,p.p)}<h3>${T(p.t)}</h3><div class="win"><b>${T({ru:'Ваша выгода',en:'Your benefit'})}</b>${T(p.w)}</div><div class="res">▲ ${T(p.r)}</div><button class="morebtn" aria-expanded="false"><span class="ru">Подробнее</span><span class="en">Details</span><i>+</i></button><ul class="pl-list fold">${p.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>`).join('');
+
+/* ---------- profile ---------- */
+const ATTR=[
+ {c:'var(--teal)',p:'<path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/>',t:{ru:'Связующее звено',en:'The connecting link'},r:{ru:'Меньше потерь на стыках команд',en:'Fewer losses between teams'},
+  b:[{ru:'Нахожу общий язык с дизайнерами, разработчиками, менеджерами и бизнесом',en:'Find common ground with designers, developers, managers and business'},{ru:'Разбираюсь, как устроена работа каждого направления',en:'Learn how each direction works'},{ru:'Выстраиваю процессы так, чтобы все работали эффективно',en:'Build processes so everyone works efficiently'}]},
+ {c:'var(--pink)',p:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',t:{ru:'Командный игрок',en:'Team player'},r:{ru:'Команде легче и спокойнее работать',en:'The team works easier and calmer'},
+  b:[{ru:'Уважаю коллег и не перекладываю свою работу',en:'Respect colleagues and never push my work onto others'},{ru:'Делегирую и распределяю задачи',en:'Delegate and distribute tasks'},{ru:'Упрощаю работу и процессы себе и другим, вдохновляю и поддерживаю',en:'Simplify work and processes for myself and others, inspire and support'}]},
+ {c:'var(--gold)',p:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',t:{ru:'Удалёнка без потерь',en:'Remote without losses'},r:{ru:'Расстояние не мешает результату',en:'Distance doesn\'t hurt results'},
+  b:[{ru:'1 год 2 месяца в гибриде, около 4 лет полностью удалённо',en:'1 year 2 months hybrid, about 4 years fully remote'},{ru:'На удалёнке рос, находил контакт с людьми и улучшал работу команд',en:'Grew, connected with people and improved teamwork while remote'}]},
+ {c:'var(--violet)',p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',t:{ru:'Управление временем',en:'Time management'},r:{ru:'Работа идёт без постоянного контроля',en:'Work moves without constant oversight'},
+  b:[{ru:'Больше 7 лет работаю самостоятельно и удалённо',en:'7+ years working independently and remotely'},{ru:'Знаю свои продуктивные часы и строю день от целей и приоритетов',en:'Know my productive hours and plan around goals and priorities'},{ru:'Пунктуален и выкладываюсь на 100%',en:'Punctual and give 100%'},{ru:'Нахожу время на развитие и свои проекты',en:'Find time for growth and my own projects'}]},
+ {c:'var(--orange)',p:'<path d="M4 19V5M4 19h16"/><path d="m7 14 4-4 3 3 5-6"/>',t:{ru:'Всегда на шаг впереди',en:'Always a step ahead'},r:{ru:'Меньше повторяющихся ошибок',en:'Fewer repeated mistakes'},
+  b:[{ru:'Вижу паттерны и слабые места',en:'Spot patterns and weak points'},{ru:'Превращаю их в инструкции, шаги и автоматизацию',en:'Turn them into guides, steps and automation'},{ru:'Пробую в новых условиях и нахожу новые методы',en:'Try things in new conditions and find new methods'}]},
+ {c:'#3fb6ff',p:'<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c3 2 9 2 12 0V9"/>',t:{ru:'Самоучка по любви к играм',en:'Self-taught, out of love for games'},r:{ru:'Быстро осваиваю новое',en:'I pick up new things fast'},
+  b:[{ru:'Геймдев освоил сам: читал, изучал, пробовал',en:'Learned game dev myself: read, studied, tried'},{ru:'Не боюсь спрашивать и ошибаться',en:'Not afraid to ask or make mistakes'},{ru:'Опыт для меня — инструмент, который я постоянно обновляю и использую',en:'Experience is a tool I keep updating and using'}]},
+ {c:'#ff5d5d',p:'<path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8z"/>',t:{ru:'Свои принципы и видение',en:'My own principles and vision'},r:{ru:'Честный взгляд со стороны',en:'An honest outside view'},
+  b:[{ru:'Исхожу из целей компании и совмещаю их со своими интересами',en:'Start from company goals and align them with my own interests'},{ru:'Предлагаю решение лучше, когда вижу его',en:'Suggest a better solution when I see one'},{ru:'Расту сам и вместе с командой',en:'Grow on my own and with the team'}]}
+];
+
+const INV=[
+ {c:'var(--pink)',t:{ru:'Движки и стек',en:'Engines & stack'},i:['Unity','Flutter','Android Native','React','Godot','three.js','PixiJS','Python','JavaScript','GitHub','GitLab',{ru:'Blender (в 3D-проектах)',en:'Blender (in 3D projects)'}]},
+ {c:'var(--teal)',t:{ru:'AI',en:'AI'},i:['Claude','GPT','Cursor IDE',{ru:'AI-агенты',en:'AI agents'},{ru:'Скилы и правила',en:'Skills & rules'},'MCP',{ru:'Промптинг',en:'Prompting'},{ru:'Генерация изображений: множество сервисов',en:'Image generation: many services'},{ru:'3D: Meshy, Tripo и другие',en:'3D: Meshy, Tripo and more'},{ru:'Звук и музыка: Suno, ElevenLabs',en:'Sound & music: Suno, ElevenLabs'}]},
+ {c:'var(--gold)',t:{ru:'Процессы и команда',en:'Process & team'},i:['Kanban','Agile','Scrum','Jira','Confluence','Trello',{ru:'Найм',en:'Hiring'},{ru:'Обучение и наставничество',en:'Training & mentoring'},{ru:'Контроль затрат',en:'Cost control'}]},
+ {c:'var(--violet)',t:{ru:'Дизайн, тесты и стор',en:'Design, testing & store'},i:['Figma',{ru:'Скриншоты и баннеры для стора',en:'Store screenshots & banners'},{ru:'Ручное тестирование',en:'Manual testing'},{ru:'Технические проверки билдов',en:'Technical build checks'},{ru:'Работа с ревью и правками',en:'Handling reviews & revisions'},{ru:'Требования сторов и отработка reject\'ов',en:'Store requirements & handling rejects'}]}
+];
+
+const docCard=x=>`<div class="slot panel doc">${icn(x[0],x[1])}<div><h3>${T(x[2])}</h3><p>${T(x[3])}</p></div></div>`;
+const PT=[
+ {id:'stats',t:{ru:'Характеристики',en:'Stats'},html:()=>`<div class="attrs stag">${ATTR.map((a,i)=>`<button class="attr panel" aria-expanded="false" style="--c:${a.c}"><span class="hd">${icn(a.c,a.p,22)}<span><h3>${T(a.t)}</h3><span class="gain">▲ ${T(a.r)}</span></span><span class="pl" aria-hidden="true">+</span></span><ul>${a.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></button>`).join('')}</div>`},
+ {id:'skills',t:{ru:'Навыки и инструменты',en:'Skills & tools'},html:()=>`<div class="note-card panel">${T({ru:'Код сам не пишу, но понимаю принципы разработки, а пробелы закрываю с помощью ИИ. Постоянно изучаю новое. Ниже — главное, без очевидной базы.',en:'I don\'t write code myself, but I understand development principles and cover the gaps with AI. I keep learning new things. Below are the essentials, without the obvious basics.'})}</div><div class="slots stag">${INV.map(s=>`<div class="slot panel"><h3><i style="background:${s.c}"></i>${T(s.t)}</h3><div class="items">${s.i.map(x=>`<span class="item">${typeof x==='string'?x:T(x)}</span>`).join('')}</div></div>`).join('')}</div>`},
+ {id:'bg',t:{ru:'Бэкграунд',en:'Background'},html:()=>`<div class="slots stag">${[
+   ['var(--teal)','<path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',{ru:'5 лет в мобильной разработке',en:'5 years in mobile development'},{ru:'Путь от креатора до Team Lead: игры, приложения, процессы и люди.',en:'From creator to Team Lead: games, apps, processes and people.'}],
+   ['var(--orange)','<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',{ru:'4 года B2B-продаж',en:'4 years of B2B sales'},{ru:'Переговоры, выявление потребностей, работа с возражениями. Применяю это в работе: важно не просто сделать то, что просят, а сделать так, чтобы это работало на цели компании.',en:'Negotiation, needs discovery, objection handling. I use them at work: what matters isn\'t just doing what\'s asked, but doing it so it serves the company\'s goals.'}],
+   ['var(--gold)','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8l2 2 3-3"/>',{ru:'Наставничество',en:'Mentoring'},{ru:'Обучал новичков в продажах и в геймдеве: разбирал ошибки, передавал опыт, писал инструкции.',en:'Trained newcomers in sales and in game dev: reviewed mistakes, passed on experience, wrote guides.'}],
+   ['#3fb6ff','<path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c3 2 9 2 12 0V9"/>',{ru:'Самоучка в геймдеве',en:'Self-taught in game dev'},{ru:'Читал, изучал, пробовал. Живу любовью к играм и продолжаю учиться.',en:'Read, studied, tried. I live for games and keep learning.'}]
+  ].map(docCard).join('')}</div>`},
+ {id:'edu',t:{ru:'Образование',en:'Education'},html:()=>`<div class="slots stag">${[
+   ['var(--gold)','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',{ru:'Высшее образование',en:'Higher education'},{ru:'«Менеджмент организации». Диплом с апостилем, есть версия на английском.',en:'Organizational Management. Apostilled diploma, English version available.'}],
+   ['var(--pink)','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',{ru:'Готов к оформлению и переезду',en:'Ready for employment & relocation'},{ru:'Работа по трудовому договору — в офисе, с релокацией или удалённо.',en:'Work under an employment contract: on-site, with relocation or remote.'}],
+   ['var(--teal)','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',{ru:'Языки',en:'Languages'},{ru:'Русский — родной. Английский — Intermediate, развиваю. Готов выучить язык страны, если это важно для работы и команды.',en:'Russian: native. English: Intermediate, improving. Ready to learn the local language if it matters for the job and the team.'}]
+  ].map(docCard).join('')}</div>`}
+];
+const ptabs=document.getElementById('ptabs'),pbody=document.getElementById('pbody');
+ptabs.innerHTML=PT.map((t,i)=>`<button class="tab" role="tab" data-t="${t.id}" aria-selected="${i===0}">${T(t.t)}</button>`).join('');
+const showP=(id,anim)=>{ptabs.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));pbody.innerHTML=PT.find(t=>t.id===id).html();
+ pbody.querySelectorAll('.attr,.slot,.note-card').forEach((el,i)=>{el.classList.add('rv');el.dataset.d=['flip','left','right'][i%3];el.style.setProperty('--i',i%4);if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));else if(window.__io)window.__io.observe(el)})};
+ptabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showP(b.dataset.t,1)});
+pbody.addEventListener('click',e=>{const a=e.target.closest('.attr');if(a)a.setAttribute('aria-expanded',a.getAttribute('aria-expanded')!=='true')});
+showP('stats');
+
+/* ---------- path ---------- */
+const PATH=[
+ {b:'LVL 1',lb:[{ru:'Новичок',en:'Newcomer'},{ru:'Креатор',en:'Creator'}],bc:'var(--gold)',t:{ru:'Креатор · геймдизайнер и продакт-менеджер',en:'Creator · game designer & product manager'},tm:{ru:'1 год 2 месяца',en:'1 year 2 months'},w:'100%',
+  l:[{ru:'<b>Придумывал</b> игры и приложения и вёл их от идеи до релиза',en:'<b>Invented</b> games and apps and led them from idea to release'},{ru:'<b>Управлял</b> фрилансерами: ТЗ, сроки, приёмка, правки',en:'<b>Managed</b> freelancers: specs, deadlines, acceptance, revisions'},{ru:'<b>Тестировал</b> и готовил продукт к публикации',en:'<b>Tested</b> and prepared products for release'}]},
+ {b:'LVL 2',lb:[{ru:'Креатор',en:'Creator'},{ru:'Руководитель направления',en:'Head of direction'}],bc:'var(--teal)',t:{ru:'Руководитель направления iOS-приложений',en:'Head of the iOS apps direction'},tm:{ru:'8 месяцев',en:'8 months'},w:'100%',
+  l:[{ru:'<b>Отвечал</b> за производство iOS-приложений, креаторов и геймдизайнеров отдела, следил за показателями отдела',en:'<b>Owned</b> iOS app production and the department\'s creators and game designers, tracked department metrics'},{ru:'<b>Обучал</b> сотрудников и внедрял новые методы работы',en:'<b>Trained</b> staff and introduced new methods'},{ru:'<b>Продолжал</b> создавать продукты сам',en:'<b>Kept</b> building products myself'}]},
+ {b:'LVL 3',lb:[{ru:'Team Lead',en:'Team Lead'},{ru:'Следующий уровень',en:'Next level'}],bc:'var(--pink)',t:{ru:'Team Lead · руководитель направления создания приложений',en:'Team Lead · head of app production'},tm:{ru:'~3 года',en:'~3 years'},w:'88%',last:1,
+  l:[{ru:'<b>Вёл</b> два отдела (3 + 8 человек) и подрядчиков',en:'<b>Led</b> two departments (3 + 8 people) and contractors'},{ru:'<b>Встроил</b> ИИ-разработку и ИИ-дизайн в процессы',en:'<b>Built</b> AI development and AI design into the processes'},{ru:'<b>Инициировал</b> автопроверки билдов: ошибки всплывали только при передаче или публикации, поэтому вместе с in-house разработчиками создали решение, которое сразу проверяет технические параметры билда, легко упускаемые в работе',en:'<b>Initiated</b> automated build checks: errors only surfaced at hand-off or release, so together with in-house developers we built a solution that immediately checks technical build parameters that are easy to miss'},{ru:'<b>Автоматизировал</b> работу с Jira: проект заводится одной командой, а все его материалы одной командой заносятся в карточки и проходят автопроверки',en:'<b>Automated</b> Jira work: a project is created with one command, and all its materials go into the cards and through the automated checks with one more'},{ru:'<b>Создавал</b> инструменты для ускорения работы',en:'<b>Built</b> tools that speed up the work'},{ru:'<b>Проводил</b> найм, собеседования, обучение и увольнения',en:'<b>Ran</b> hiring, interviews, training and dismissals'},{ru:'<b>Актуализировал</b> базу знаний и инструкции в Confluence',en:'<b>Maintained</b> the Confluence knowledge base and guides'},{ru:'<b>Удешевлял</b> и ускорял процессы, следил за затратами отдела',en:'<b>Cut</b> process costs and time, tracked department spending'},{ru:'<b>Прорабатывал</b> новые направления',en:'<b>Explored</b> new directions'},{ru:'<b>Выстроил</b> полный цикл создания приложения от идеи до релиза без фрилансеров',en:'<b>Built</b> a full app creation cycle from idea to release with no freelancers'}]}
+];
+
+const gate=`<div class="gate" aria-hidden="true"><div class="lock">${lockSvg}</div><span class="arr">➜</span></div>`;
+document.getElementById('lvpath').innerHTML=PATH.map((p,i)=>`<div class="lv panel rv" data-d="${['left','up','right'][i]}" style="--i:${i*2}"><span class="badge" style="background:${p.bc};${i===2?'color:#fff':''}">★ ${p.b}</span><h3>${T(p.t)}</h3><div class="time">${T(p.tm)}</div><ul>${p.l.slice(0,3).map(x=>`<li>${T(x)}</li>`).join('')}</ul>${p.l.length>3?`<button class="morebtn" aria-expanded="false"><span class="ru">Показать всё</span><span class="en">Show all</span> (+${p.l.length-3})<i>+</i></button><ul class="fold">${p.l.slice(3).map(x=>`<li>${T(x)}</li>`).join('')}</ul>`:''}<div class="xp${p.last?' open-end':''}" style="--w:${p.w}"><i></i>${p.last?`<button class="more" id="more" aria-expanded="false" aria-label="?">?</button>`:''}</div><div class="xpl"><span>${T(p.lb[0])}</span><span class="${p.last?'nx':'ok'}">${p.last?'':'✓ '}${T(p.lb[1])}</span></div>${p.last?`<div class="bubble" id="bubble">${T({ru:'Всё, что делаешь, всегда можно сделать лучше. И я знаю, что мне есть куда расти. Ниже — мои следующие области развития. Если вы видите, что я могу быть вам полезен или интересен в каком-то направлении, давайте откроем эту ветку вместе.',en:'Whatever you do can always be done better, and I know I have room to grow. My next areas of development are below. If you see that I could be useful or interesting to you in some direction, let\'s unlock that branch together.'})}</div>`:''}</div>${i<2?gate:''}`).join('');
+const more=document.getElementById('more'),bubble=document.getElementById('bubble');
+more.addEventListener('click',()=>{const on=bubble.classList.toggle('on');more.setAttribute('aria-expanded',on)});
+
+/* ---------- branches & offers ---------- */
+const BR=[
+ {id:'team',c:'var(--pink)',t:{ru:'Работа в вашей команде',en:'Joining your team'},s:{ru:'Игры, приложения, IT-продукты и сервисы, настольные игры',en:'Games, apps, IT products and services, board games'},
+  intro:{ru:'Роли: геймдизайнер, креативный директор, продакт-менеджер, руководитель направления. Игры, приложения, IT-продукты и сервисы, а также настольные игры: механики, правила, оформление компонентов, подготовка к публикации на онлайн-платформах. Игры — моя страсть, и с тем же азартом я работаю над продуктами из любой сферы.<br><br>Хочу расти вместе с крупным проектом: глубоко погружаться в один продукт и влиять на то, каким его увидят миллионы людей. Открыт и к нескольким небольшим проектам в привычном темпе, если они дают развитие, новые горизонты и достойные условия.',en:'Roles: game designer, creative director, product manager, head of direction. Games, apps, IT products and services, and board games too: mechanics, rules, component design, preparing releases on online platforms. Games are my passion, and I bring the same drive to products in any field.<br><br>I want to grow with a big project: dive deep into one product and shape how millions of people will see it. I\'m also open to several smaller projects at my usual pace if they bring growth, new horizons and fair terms.'}},
+ {id:'grow',c:'var(--teal)',t:{ru:'Развитие продукта',en:'Product growth'},s:{ru:'Подключусь к существующей игре или приложению',en:'I\'ll join an existing game or app'},
+  intro:{ru:'Готов подключиться к существующей игре или приложению: поддерживать, улучшать и развивать. Чтобы оценить перспективы и понять, чем я буду полезен, мне важно разобраться, с чем предстоит работать: продукт, команда, задачи и условия. Расскажите о проекте, и обсудим.',en:'I\'m ready to join an existing game or app to support, improve and grow it. To assess the prospects and see how I can help, I need to understand what I\'d be working with: the product, team, tasks and terms. Tell me about the project and let\'s talk.'}},
+ {id:'turnkey',c:'var(--gold)',t:{ru:'Проект под ключ и партнёрство',en:'Turnkey project & partnership'},s:{ru:'Сделаю полностью или подготовлю каркас',en:'I build it fully or prepare the framework'},
+  intro:{ru:'Могу реализовать проект полностью сам или подготовить каркас для вашей команды. Сначала разберёмся в задаче: цели, объём, сроки и бюджет. После оценки предложу формат работы. Партнёрство тоже рассматриваю.',en:'I can build the project fully myself or prepare the framework for your team. First we\'ll dig into the task: goals, scope, timeline and budget. After assessing it, I\'ll suggest a working format. Partnership is on the table too.'}},
+ {id:'learn',c:'var(--violet)',t:{ru:'Опыт и вдохновение',en:'Experience & inspiration'},s:{ru:'Подкаст, видео, канал о пути в геймдев и работе с ИИ',en:'Podcast, videos, a channel about getting into game dev and working with AI'},learn:1,
+  intro:{ru:'Когда я ушёл из продаж в геймдев, я два года искал работу в этой сфере. Сталкивался с теми же сомнениями, что и многие, кто сейчас меняет профессию или ищет свой путь: с чего начать, хватит ли сил, как научиться думать, а не копировать чужие шаблоны.<br><br>Есть идея делиться опытом: подкаст, видео, канал с примерами работы, принципами и лайфхаками. Курсов не будет, только честный опыт, который может вдохновить сделать первый шаг. Откройте ветку и дайте знать, сколько вас: когда наберётся достаточно желающих, я запущу направление и сообщу каждому.',en:'When I left sales for game dev, I spent two years looking for a job in the field. I faced the same doubts as many people changing careers or searching for their path right now: where to start, whether I\'d manage, how to learn to think instead of copying other people\'s templates.<br><br>I have an idea to share my experience: a podcast, videos, a channel with work examples, principles and life hacks. No courses, just honest experience that might inspire you to take the first step. Unlock the branch and let me know how many of you there are: once enough people sign up, I\'ll launch it and notify everyone.'}}
+];
+
+const F={
+ company:{ru:'Компания или студия',en:'Company or studio',req:1},
+ name:{ru:'Ваше имя и должность',en:'Your name and role',req:1},
+ contact:{ru:'Email или Telegram',en:'Email or Telegram',req:1},
+ phone:{ru:'Телефон — на всякий случай',en:'Phone, just in case',hint:{ru:'Сначала я напишу в мессенджер или на почту: с международными вакансиями так проще. Телефон пригодится, если контакт не найдётся.',en:'I\'ll write via messenger or email first, which is easier for international roles. The phone helps if I can\'t find your contact.'}},
+ link:{ru:'Ссылка на вакансию',en:'Link to the vacancy',url:1},
+ role:{ru:'Роль / должность для меня',en:'Role / position for me',req:1},
+ duties:{ru:'Обязанности',en:'Responsibilities',area:1,ph:{ru:'Например: поддержка проекта, новые идеи развития, отчётность…',en:'E.g. project support, new growth ideas, reporting…'}},
+ product:{ru:'Продукт или проект: что это и о чём',en:'Product or project: what it is and what it\'s about',req:1,area:1},
+ format:{ru:'Формат работы, который вы предлагаете',en:'Work format you offer',opts:[{ru:'Удалённо',en:'Remote'},{ru:'Гибрид',en:'Hybrid'},{ru:'Офис',en:'On-site'},{ru:'Релокация',en:'Relocation'},{ru:'Проектная работа',en:'Project-based'}],check:{name:'official',ru:'Трудовой договор (официальное трудоустройство)',en:'Employment contract (official employment)'}},
+ salary:{ru:'Вилка / бюджет',en:'Salary range / budget',radio:{name:'tax',opts:[{ru:'до вычета налогов',en:'before tax'},{ru:'на руки',en:'after tax'}]}},
+ bonus:{ru:'Бонусы и условия',en:'Benefits and terms',list:[{ru:'Медстраховка',en:'Health insurance'},{ru:'Оплачиваемый отпуск',en:'Paid vacation'},{ru:'Обучение и курсы',en:'Training & courses'},{ru:'Техника для работы',en:'Work equipment'},{ru:'Помощь с релокацией',en:'Relocation support'},{ru:'Гибкий график',en:'Flexible hours'},{ru:'Опцион / доля',en:'Equity / options'},{ru:'Премии',en:'Bonuses'}]},
+ when:{ru:'Желаемая дата собеседования',en:'Preferred interview date',when:1},
+ msg:{ru:'Пара слов о задаче / работе',en:'A few words about the task / job',req:1,area:1}
+};
+const SETS={
+ vac:['company','name','contact','phone','link','role','product','format','when','msg'],
+ offer:['company','name','contact','phone','role','duties','product','format','salary','bonus','msg'],
+ project:['company','name','contact','phone','product','msg','format','salary']
+};
+const lastTab={team:'vac',grow:'project',turnkey:'project'};
+const drafts={};
+const tree=document.getElementById('tree'),offer=document.getElementById('offer');
+tree.innerHTML=BR.map(b=>`<button class="node" style="--c:${b.c}" data-id="${b.id}" aria-expanded="false" aria-controls="offer"><div class="lock">${lockSvg}</div><h4>${T(b.t)}</h4><p>${T(b.s)}</p></button>`).join('');
+const opened=new Set();
+let curB=null,curTab='vac',startT=0;
+const lab=f=>T({ru:f.ru+(f.req?' *':''),en:f.en+(f.req?' *':'')});
+const field=k=>{const f=F[k];
+ if(f.opts)return `<div class="full fset"><label>${lab(f)}<select name="${k}">${f.opts.map(o=>`<option>${tx(o)}</option>`).join('')}</select></label><label class="chk"><input type="checkbox" name="${f.check.name}" value="1"> ${T(f.check)}</label></div>`;
+ if(f.radio)return `<div class="full fset"><label>${lab(f)}<input name="${k}" maxlength="120" placeholder="${tx({ru:'Например: 3000–4000 USD в месяц',en:'E.g. 3000–4000 USD per month'})}"></label><div class="rads">${f.radio.opts.map((o,i)=>`<label class="chk"><input type="radio" name="${f.radio.name}" value="${tx(o)}" ${i===0?'checked':''}> ${T(o)}</label>`).join('')}</div></div>`;
+ if(f.when)return `<div class="full fset"><span class="lbl">${T({ru:'Собеседование: желаемая дата и удобное время (необязательно)',en:'Interview: preferred date and time slots (optional)'})}</span><div class="two"><label>${T({ru:'Дата или крайний срок',en:'Date or deadline'})}<input type="date" name="when"></label><label>${T({ru:'Удобные интервалы времени',en:'Convenient time slots'})}<input name="when_time" maxlength="200" placeholder="${tx({ru:'Например: пн–ср, 10:00–14:00 (GMT+3)',en:'E.g. Mon–Wed, 10:00–14:00 (GMT+3)'})}"></label></div></div>`;
+ if(f.list)return `<div class="full fset"><span class="lbl">${lab(f)}</span><div class="boxes">${f.list.map(o=>`<label class="pill"><input type="checkbox" name="${k}" value="${tx(o)}"><span>${T(o)}</span></label>`).join('')}</div><label>${T({ru:'Другое',en:'Other'})}<input name="bonus_other" maxlength="300"></label></div>`;
+ if(f.area)return `<label class="full">${lab(f)}<textarea name="${k}" ${f.req?'required':''} maxlength="1500" ${f.ph?`placeholder="${tx(f.ph)}"`:''}></textarea></label>`;
+ return `<label>${lab(f)}<input name="${k}" ${f.req?'required':''} maxlength="200" ${f.url?'type="url" placeholder="https://"':k==='phone'?'type="tel"':''}>${f.hint?`<small class="hint">${T(f.hint)}</small>`:''}</label>`;};
+const dkey=()=>curB+':'+curTab;
+function saveDraft(){const f=document.getElementById('frm');if(!f||!curB)return;const d={};
+ f.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.name||el.name==='website')return;if(el.type==='checkbox'||el.type==='radio'){if(el.checked)(d[el.name]=d[el.name]||[]).push(el.value)}else d[el.name]=el.value});drafts[dkey()]=d;const sh=drafts[curB]=drafts[curB]||{};['company','name','contact','phone','product','msg','link','role'].forEach(k=>{if(k in d)sh[k]=d[k]})}
+function loadDraft(){const f=document.getElementById('frm'),d=Object.assign({},drafts[curB]||{},drafts[dkey()]||{});if(!f)return;
+ f.querySelectorAll('input,select,textarea').forEach(el=>{if(!el.name||!(el.name in d))return;const v=d[el.name];if(el.type==='checkbox'||el.type==='radio')el.checked=!!(v&&v.includes(el.value));else if(v!=null)el.value=v})}
+function renderOffer(){
+ const b=BR.find(x=>x.id===curB);if(!b)return;
+ const direct=`<div class="direct"><span>${T({ru:'Пригласите на собеседование через форму ниже или напишите напрямую:',en:'Invite me to an interview with the form below, or reach me directly:'})}</span><a class="btn ghost" style="min-height:40px;padding:0 14px" href="${TG}" target="_blank" rel="noopener">Telegram @Brushch_GA</a><button class="copy" data-copy="mail">${T({ru:'Скопировать email',en:'Copy email'})}</button></div>`;
+ let body;
+ if(b.learn){
+  curTab='learn';
+  body=`<form id="frm" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="full">${T({ru:'Что вам интересно?',en:'What are you interested in?'})}<select name="topic"><option>${tx({ru:'Путь в геймдев с нуля',en:'Getting into game dev from zero'})}</option><option>${tx({ru:'Работа с ИИ: принципы, а не шаблоны',en:'Working with AI: principles, not templates'})}</option><option>${tx({ru:'Геймдизайн и создание продуктов',en:'Game design and building products'})}</option><option>${tx({ru:'Просто следить за развитием',en:'Just follow the journey'})}</option></select></label>
+   <label class="full">${T({ru:'Email, чтобы я сообщил о запуске *',en:'Email so I can tell you about the launch *'})}<input name="contact" type="email" required maxlength="120"></label>
+   <div class="full"><div class="err" id="ferr"></div><button class="btn" type="submit">♥ ${T({ru:'Хочу, открой эту ветку',en:'I want this, unlock the branch'})}</button></div></form>`;
+ }else{
+  const tabs=b.id==='team'?[['vac',{ru:'Собеседование или вакансия',en:'Interview or vacancy'}],['offer',{ru:'Сделать оффер',en:'Make an offer'}]]:[['project',{ru:'Описать задачу',en:'Describe the task'}],['offer',{ru:'Сделать оффер',en:'Make an offer'}]];
+  curTab=lastTab[b.id]||tabs[0][0];
+  if(!tabs.some(t=>t[0]===curTab))curTab=tabs[0][0];
+  body=`<div class="tabs" role="tablist" style="margin-bottom:12px">${tabs.map(t=>`<button class="tab" role="tab" data-tab="${t[0]}" aria-selected="${t[0]===curTab}">${T(t[1])}</button>`).join('')}</div>
+   <p class="note" style="margin:0 0 14px">${curTab==='vac'?T({ru:'Пригласите на собеседование или пришлите вакансию: я изучу её и отвечу.',en:'Invite me to an interview or send the vacancy: I\'ll study it and reply.'}):curTab==='offer'?T({ru:'Если я вам уже подхожу, опишите условия. Детали обсудим.',en:'If I already fit, describe the terms. We\'ll discuss the details.'}):T({ru:'Расскажите о проекте, и обсудим, как его реализовать.',en:'Tell me about the project and we\'ll discuss how to build it.'})}</p>
+   <form id="frm" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">${SETS[curTab].map(field).join('')}
+   <div class="full"><div class="err" id="ferr"></div><button class="btn" type="submit">➤ ${T({ru:'Отправить',en:'Send'})}</button> <span class="note">${T({ru:'* обязательные поля',en:'* required'})}</span></div></form>`;
+ }
+ offer.innerHTML=`<h3 style="color:${b.c}">${T(b.t)}</h3><p class="intro">${T(b.intro)}</p>${b.learn?'':direct}${body}<div class="done" id="done"></div>`;
+ loadDraft();
+ startT=Date.now();
+}
+offer.addEventListener('input',saveDraft);offer.addEventListener('change',saveDraft);
+function unlock(btn){
+ const id=btn.dataset.id;
+ tree.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-expanded',n===btn));
+ const go=()=>{saveDraft();curB=id;renderOffer();offer.classList.remove('on');void offer.offsetWidth;offer.classList.add('on');offer.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ if(opened.has(id)){go();return}
+ btn.classList.add('busy');
+ setTimeout(()=>{btn.classList.remove('busy');btn.classList.add('open','justopen');opened.add(id);setTimeout(()=>btn.classList.remove('justopen'),1200);setTimeout(go,350)},480);
+}
+tree.addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;key.classList.remove('turn');void key.offsetWidth;key.classList.add('turn');unlock(b)});
+/* key cursor: stays where the pointer was left */
+const key=document.getElementById('key');
+if(matchMedia('(pointer:fine)').matches){
+ tree.addEventListener('pointermove',e=>{key.style.transform=`translate(${e.clientX-3}px,${e.clientY-3}px)`;key.classList.add('on')});
+ tree.addEventListener('pointerenter',e=>{key.style.transform=`translate(${e.clientX-3}px,${e.clientY-3}px)`;key.classList.add('on')});
+ tree.addEventListener('pointerleave',()=>key.classList.remove('on'));
+ addEventListener('scroll',()=>key.classList.remove('on'),{passive:true});
+}
+offer.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){saveDraft();lastTab[curB]=t.dataset.tab;renderOffer()}});
+offer.addEventListener('submit',async e=>{
+ e.preventDefault();const f=e.target,err=document.getElementById('ferr'),done=document.getElementById('done');
+ const d=Object.fromEntries(new FormData(f));
+ if(d.website)return;
+ if(Date.now()-startT<4000){err.innerHTML=T({ru:'Слишком быстро. Проверьте поля и отправьте ещё раз.',en:'Too fast. Check the fields and send again.'});startT=0;return}
+ const miss=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim());
+ if(miss.length){err.innerHTML=T({ru:'Заполните обязательные поля.',en:'Please fill in the required fields.'});miss[0].focus();return}
+ try{const last=+localStorage.getItem('sent_'+curB)||0;if(Date.now()-last<864e5){err.innerHTML=T({ru:'Вы уже отправляли заявку сегодня. Если нужно что-то добавить, напишите в Telegram.',en:'You already sent a request today. To add something, message me on Telegram.'});return}}catch(x){}
+ err.textContent='';
+ const b=BR.find(x=>x.id===curB);
+ const fd=new FormData(f),lines=[];
+ for(const k of (SETS[curTab]||['topic','contact'])){const ff=F[k];const v=(fd.get(k)||'').toString().trim();
+  if(k==='format'){lines.push(`${ff[L()]}: ${v}${fd.get('official')?' + '+ff.check[L()]:''}`);continue}
+  if(k==='when'){const t=(fd.get('when_time')||'').toString().trim();if(v||t)lines.push(`${ff[L()]}: ${[v,t].filter(Boolean).join(', ')}`);continue}
+  if(k==='salary'){if(v)lines.push(`${ff[L()]}: ${v} (${fd.get('tax')})`);continue}
+  if(k==='bonus'){const l=fd.getAll('bonus');const o=(fd.get('bonus_other')||'').toString().trim();if(o)l.push(o);if(l.length)lines.push(`${ff[L()]}: ${l.join(', ')}`);continue}
+  if(v)lines.push(`${ff?ff[L()]:k==='topic'?tx({ru:'Интерес',en:'Interest'}):k}: ${v}`)}
+ const subj=`[${b.t[L()]}] ${b.learn?'Waitlist':(curTab==='offer'?'Offer':curTab==='vac'?'Interview':'Project')} — ${d.company||d.contact}`;
+ const text=lines.join('\n');
+ let sent=false;
+ if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:subj,message:text,botcheck:''})});sent=r.ok}catch(x){}}
+ try{localStorage.setItem('sent_'+curB,Date.now())}catch(x){}
+ f.style.display='none';
+ if(sent){done.innerHTML=T({ru:'Готово! Заявка у меня. Отвечу в течение пары дней.',en:'Done! I\'ve got your request and will reply within a couple of days.'})}
+ else{
+  done.innerHTML=`<b>${T({ru:'Сообщение готово.',en:'Your message is ready.'})}</b> ${T({ru:'Отправьте его удобным способом:',en:'Send it the way you prefer:'})}<pre id="msgtxt" style="white-space:pre-wrap;font:14px Manrope,sans-serif;margin:12px 0 0;color:#e7e0f5">${text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</pre>
+   <div class="row"><a class="btn alt" style="min-height:44px" href="mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}">${T({ru:'Открыть почту',en:'Open email'})}</a><a class="btn ghost" style="min-height:44px" href="${TG}" target="_blank" rel="noopener">Telegram</a><button class="copy" id="copymsg">${T({ru:'Скопировать текст',en:'Copy text'})}</button></div>
+   <p class="note" style="margin:10px 0 0">${T({ru:'Почта:',en:'Email:'})} ${MAIL}</p>`;
+ }
+ done.classList.add('on');
+});
+offer.addEventListener('click',async e=>{const b=e.target.closest('#copymsg');if(!b)return;try{await navigator.clipboard.writeText(document.getElementById('msgtxt').textContent);b.innerHTML=T({ru:'Скопировано',en:'Copied'})}catch(x){}});
+function goBranch(id,tab){const btn=tree.querySelector(`[data-id="${id}"]`);if(!btn)return;if(tab){saveDraft();lastTab[id]=tab}
+ document.getElementById('branches').scrollIntoView({behavior:'smooth',block:'start'});
+ setTimeout(()=>{if(opened.has(id)&&curB===id){renderOffer();offer.classList.add('on')}else unlock(btn)},700);}
+const sm=document.getElementById('startmodal');
+const closeModal=()=>sm.classList.remove('on');
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const [id,tab]=g.dataset.go.split(':');closeModal();goBranch(id,tab)});
+document.getElementById('smopts').innerHTML=[
+ ['team:vac','var(--gold)',{ru:'Пригласить на собеседование',en:'Invite to an interview'}],
+ ['team:offer','var(--pink)',{ru:'Сразу сделать оффер',en:'Make an offer right away'}],
+ ['grow','var(--teal)',{ru:'Развитие существующего продукта',en:'Grow an existing product'}],
+ ['turnkey','var(--orange)',{ru:'Проект под ключ или партнёрство',en:'Turnkey project or partnership'}],
+ ['learn','var(--violet)',{ru:'Хочу подкаст и канал об опыте',en:'I want the podcast & channel'}]
+].map(o=>`<button class="opt" data-go="${o[0]}"><i style="background:${o[1]}"></i>${T(o[2])}</button>`).join('');
+document.getElementById('startbtn').addEventListener('click',()=>{sm.classList.add('on');sm.querySelector('.opt').focus()});
+document.getElementById('smx').addEventListener('click',closeModal);
+sm.addEventListener('click',e=>{if(e.target===sm)closeModal()});
+
+/* ---------- projects ---------- */
+const R={ru:'Идея · дизайн · разработка · тестирование · публикация',en:'Idea · design · development · testing · release'};
+const P=[
+ {id:'egypt-dungeon',s:'egypt_dungeon',n:'Egypt Dungeon',t:'game',pl:'android',bg:'b11',b:'header',k:7,
+  g:{ru:['Match-3','RPG','Рогалик'],en:['Match-3','RPG','Roguelite']},
+  d:{ru:'Исследуй гробницы фараонов: выбирай путь, натыкайся на сундуки, ловушки и дополнительные бои, а затем сразись с богом в стиле match-3.',en:'Explore the pharaohs\' tombs: choose your path, stumble on chests, traps and extra fights, then fight a god in match-3 style.'}},
+ {id:'run-from-farm',s:'run_from_farm',n:'Run From Farm',t:'game',pl:'ios',bg:'b7',k:7,
+  g:{ru:['Колодострой','Рогалик','Карты'],en:['Deckbuilder','Roguelike','Cards']},
+  d:{ru:'Карточный рогалик о побеге птиц с фермы, вдохновлённый Slay the Spire. Выбери птицу, собирай колоду, проходи карту событий и сражайся с врагами.',en:'A card roguelike about birds escaping a farm, inspired by Slay the Spire. Pick a bird, build your deck, travel the event map and fight enemies.'},
+  story:{ru:'Большой проект с десятками карт, механик и экранов, сделанный одним человеком.',en:'A big project with dozens of cards, mechanics and screens, built by one person.'}},
+ {id:'triality-bmx',s:'triality_bmx',n:'Triality BMX',t:'game',pl:'android',bg:'b12',b:'header',k:8,land:1,
+  g:{ru:['Триал','Физика','Спорт'],en:['Trial','Physics','Sport']},
+  d:{ru:'Физический триал на BMX: преодолевай препятствия, держи баланс и проходи трассы в разных локациях.',en:'Physics-based BMX trial: clear obstacles, keep your balance and beat tracks across different locations.'}},
+ {id:'cosmo-lockdown',s:'cosmo_lockdown',n:'Cosmo Lockdown',t:'game',pl:'android',bg:'b13',b:'screen',k:8,land:1,
+  g:{ru:['Шутер','Изометрия','Космос'],en:['Shooter','Isometric','Space']},
+  d:{ru:'Динамичный изометрический шутер на космической станции.',en:'A fast-paced isometric shooter set on a space station.'}},
+ {id:'wake-outfood',s:'wake_outfood',n:'Wake OutFood',t:'game',pl:'android',bg:'b17',b:'screen',k:6,land:1,
+  g:{ru:['Экшен','Аркада','Прокачка'],en:['Action','Arcade','Upgrades']},
+  d:{ru:'Аркадный экшен на кухне: отбивайтесь от волн взбунтовавшейся еды, ищите новое оружие и прокачивайте персонажа.',en:'Kitchen arcade action: fight off waves of rebel food, find new weapons and level up your hero.'}},
+ {id:'free-kick',s:'free_kick',n:'Free Kick',t:'game',pl:'android',bg:'b18',b:'screen',k:7,land:1,
+  g:{ru:['Футбол','Спорт'],en:['Football','Sport']},
+  d:{ru:'Совершай штрафные удары и используй подкрутку: обведи стенку и обыграй вратаря. С каждым ударом задача меняется.',en:'Take free kicks and use curve: bend it past the wall and beat the keeper. Every shot is a new challenge.'}},
+ {id:'step-kick-goal',s:'step_kick_goal',n:'Step Kick Goal',t:'game',pl:'android',bg:'b10',b:'header',k:7,
+  g:{ru:['Футбол','Казуальная','Головоломка'],en:['Football','Casual','Puzzle']},
+  d:{ru:'Казуальный футбол-головоломка: проведи мяч через поле с препятствиями к воротам.',en:'A casual football puzzle: guide the ball through an obstacle field into the goal.'}},
+ {id:'word-party',s:'word_party',n:'Word Party',t:'app',pl:'android',bg:'b16',b:'header',k:6,
+  g:{ru:['Для компании','Слова','Развлечения'],en:['Party','Words','Entertainment']},
+  d:{ru:'Приложение для вечеринок, в котором компания развлекается сама: команды, раунды и разные задания. Объясни, покажи или нарисуй слово, пока идёт таймер.',en:'A party app where friends entertain themselves: teams, rounds and different challenges. Explain, act out or draw the word before the timer runs out.'}},
+ {id:'survival-racing',s:'survival_race',n:'Survival Racing',t:'board',pl:'board',bg:'b_sr',web:1,icon:'media/rules_01.webp',banner:'media/bg/b_sr.webp',
+  shots:['01','03','07','12','13','17'].map(n=>`media/rules_${n}.webp`),strip:'book',
+  role:{ru:'Идея · механики · баланс · дизайн карт, жетонов, поля и компонентов · книга правил · подготовка к публикации на онлайн-платформе',en:'Idea · mechanics · balance · design of cards, tokens, board and components · rulebook · preparing the release on an online platform'},
+  g:{ru:['Настольная игра','Гонки','Выживание'],en:['Board game','Racing','Survival']},
+  d:{ru:'Настольная игра, перенесённая на онлайн-платформу, чтобы было видно, как в неё играют. Постапокалиптические гонки на выживание: побеждает тот, кто первым пересечёт финиш, или тот, кто останется последним выжившим на трассе. Кубики и счётчики — стандартные инструменты платформы, а карты, жетоны, поле и компоненты задизайнены мной.',en:'A tabletop game brought onto an online platform so you can see how it plays. Post-apocalyptic survival racing: win by crossing the finish line first or by being the last one alive on the track. Dice and counters are the platform\'s standard tools; the cards, tokens, board and components are my design.'},
+  story:{ru:'Придумал её 5–6 лет назад, когда уходил из продаж в геймдев. Довёл до бумажного прототипа и правил, но без художника проект встал. Я не бросил его: возвращался, убирал лишнее, искал варианты. С появлением ИИ довёл игру до конца: дописал режимы, оцифровал и создал арт. Правила: основу и ~80% оформления сделал в Figma, финальную вёрстку и широкий формат — с ИИ.',en:'I came up with it 5–6 years ago, while moving from sales into game dev. I took it to a paper prototype and full rules, but without an artist it stalled. I never dropped it: I kept coming back, cutting the excess, looking for a way. When AI arrived I finished it: added game modes, digitised it and created the art. Rulebook: the base and ~80% of the layout done in Figma, the final layout and wide format with AI.'},
+  sh:{ru:'Книга правил',en:'Rulebook'}},
+ {id:'board-game-tools',s:'board_game_tools',n:'Board Game Tools',t:'app',pl:'android',bg:'b14',b:'header',k:6,
+  g:{ru:['Утилита','Настолки'],en:['Utility','Board games']},
+  d:{ru:'Не очередной счётчик очков, а система для ваших настолок. Вы сами создаёте игру и турнир со своими правилами победы: по очкам, по первому месту или по счётчику жизней. Приложение ведёт счёт, записывает партии и собирает статистику каждого игрока.',en:'Not another score counter but a system for your board games. You create the game and tournament with your own win rules: by points, first place or life counters. The app keeps score, logs matches and builds per-player stats.'},
+  f:{ru:['Свои игры и правила','Турниры и серии','Статистика игроков','Команды и очерёдность','Таймеры','Монетка и рандомайзеры','Холст для шарад'],en:['Custom games and rules','Tournaments and series','Player stats','Teams and turn order','Timers','Coin flip and randomizers','Charades canvas']}},
+ {id:'mixstayler',s:'mixstayler',n:'Mixstayler',t:'app',pl:'ios',bg:'b3',k:6,
+  g:{ru:['Стиль','Гардероб','Lifestyle'],en:['Style','Wardrobe','Lifestyle']},
+  d:{ru:'Цифровой гардероб и стилист. Определяет цветотип и палитру по фото, хранит базу одежды, собирает капсулы и мудборды. Помогает быстро собирать образы, не копаясь в шкафу.',en:'A digital wardrobe and stylist: detects your colour type and palette from a photo, stores your clothes, builds capsules and moodboards. Helps put outfits together fast without digging through the closet.'},
+  f:{ru:['Анализ цветотипа','Палитра','База одежды','Капсулы','Мудборды'],en:['Colour analysis','Palette','Clothes database','Capsules','Moodboards']}},
+ {id:'habit-tracker',s:'habit_tracker',n:'Gamified Habit Tracker',t:'app',pl:'ios',bg:'b15',k:6,
+  g:{ru:['Привычки','Геймификация'],en:['Habits','Gamification']},
+  d:{ru:'Трекер привычек с прокачкой: выполняешь привычки, и персонаж в стиле Minecraft получает опыт, уровни и открывает новую одежду и украшения. Есть календарь, серии, статистика и кастомизация героя.',en:'A habit tracker with progression: keep your habits and your Minecraft-style character earns XP and levels and unlocks new clothes and accessories. Calendar, streaks, stats and hero customisation.'},
+  f:{ru:['Персонаж в стиле Minecraft','Одежда и украшения за привычки','Серии и календарь','Статистика'],en:['Minecraft-style character','Clothes & accessories for habits','Streaks and calendar','Stats']}},
+ {id:'desk-tasker',s:'desk_tasker',n:'Desk Tasker',t:'app',pl:'android',bg:'b15',b:'screen',k:5,
+  g:{ru:['Продуктивность','Задачи'],en:['Productivity','Tasks']},
+  d:{ru:'Планировщик задач и проектов с приоритетами и прогрессом.',en:'A task and project planner with priorities and progress tracking.'}},
+ {id:'cutuirier',s:'cutuirier',n:'CutUIrier',t:'tool',pl:'web',bg:'b9',web:1,banner:null,
+  shots:['cut_2','cut_20','cut_30','cut_40'].map(n=>`media/${n}.webp`),strip:'web',
+  role:{ru:'Идея · дизайн · разработка · MCP',en:'Idea · design · development · MCP'},
+  g:{ru:['Веб-сервис','Картинки','Ассеты','MCP'],en:['Web service','Images','Assets','MCP']},
+  d:{ru:'Мой веб-сервис для нарезки и обработки картинок и создания ассетов. Из одной картинки собирает целый UI-кит для игр и приложений и экономит токены в ваших AI-инструментах. Подключается к агентам через собственный MCP-сервер.',en:'My own web service for slicing and processing images and creating assets. Turns a single image into a full UI kit for games and apps and saves tokens in your AI tools. Connects to agents through its own MCP server.'},
+  f:{ru:['Нарезка UI-кита на ассеты','Конвертация форматов','Удаление фона','Обрезка и ретушь','Иконки и палитра','Текст с картинки'],en:['UI kit → separate assets','Format conversion','Background removal','Crop and retouch','Icons and palette','Text from image']},
+  sh:{ru:'Интерфейс',en:'Interface'}},
+ {id:'ride-and-crash',s:'ride_and_crash',n:'Ride And Crash',t:'game',pl:'android',bg:'b4',b:'header',k:8,land:1,
+  g:{ru:['Экшен','Выживание','Волны врагов'],en:['Action','Survival','Enemy waves']},
+  d:{ru:'Бесконечные волны врагов: гоняй на боевой машине, защищай территорию и держись до последнего, забрав с собой как можно больше противников.',en:'Endless enemy waves: drive a battle car, defend your territory and hold out as long as you can, taking down as many enemies as possible.'}}
+];
+
+const CATS=[['all',{ru:'Все',en:'All'}],['game',{ru:'Игры',en:'Games'}],['app',{ru:'Приложения',en:'Apps'}],['ios',{ru:'iOS',en:'iOS'}],['board',{ru:'Настольная',en:'Board game'}],['tool',{ru:'Веб-сервис',en:'Web service'}]];
+const TYPE={game:{ru:'Игра',en:'Game'},app:{ru:'Приложение',en:'App'},board:{ru:'Настольная игра',en:'Board game'},tool:{ru:'Веб-сервис',en:'Web service'}};
+const PL={android:'Android',ios:'iOS',web:'Web',board:{ru:'Настолка',en:'Tabletop'}};
+const chips=document.getElementById('chips'),lv=document.getElementById('lvls'),st=document.getElementById('stage');
+chips.innerHTML=CATS.map((c,i)=>`<button class="chip" data-f="${c[0]}" aria-pressed="${i===0}">${T(c[1])}</button>`).join('');
+let filter='all',cur=P[0].id;
+const icon=p=>p.icon||`media/${p.s}_icon.webp`;
+const shots=p=>p.shots||Array.from({length:p.k},(_,i)=>`media/${p.s}_s${i+1}.webp`);
+const plName=p=>{const x=PL[p.pl];return typeof x==='string'?x:T(x)};
+const match=p=>filter==='all'||p.t===filter||(filter==='ios'&&p.pl==='ios');
+function renderLevels(){
+ const list=P.filter(match);
+ if(!list.some(p=>p.id===cur))cur=list[0].id;
+ lv.innerHTML=list.map((p,i)=>`<button class="lvl" style="--j:${i}" role="tab" id="t-${p.id}" data-id="${p.id}" aria-selected="${p.id===cur}"><img src="${icon(p)}" alt="" draggable="false">${p.n}<small>${plName(p)}</small></button>`).join('');
+}
+function stepTo(s,dir){const items=[...s.children].filter(x=>x.offsetWidth);if(!items.length)return;
+ const base=s.getBoundingClientRect().left,cur=s.scrollLeft,pad=parseFloat(getComputedStyle(s).scrollPaddingLeft)||0;
+ const pos=items.map(x=>x.getBoundingClientRect().left-base+cur-pad);
+ let t=dir>0?pos.find(p=>p>cur+4):[...pos].reverse().find(p=>p<cur-4);
+ if(t==null)t=dir>0?s.scrollWidth:0;s.scrollTo({left:t,behavior:'smooth'})}
+function makeDrag(s,l,r){
+ const upd=()=>{if(l)l.disabled=s.scrollLeft<4;if(r)r.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4};
+ s.addEventListener('scroll',upd,{passive:true});setTimeout(upd,400);upd();
+ s.querySelectorAll('img').forEach(i=>i.addEventListener('load',upd));try{new ResizeObserver(upd).observe(s)}catch(x){}
+ let down=false,x0=0,sl=0,moved=0;
+ s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;sl=s.scrollLeft});
+ s.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;moved=Math.max(moved,Math.abs(dx));if(moved>6){if(!s.classList.contains('drag')){s.classList.add('drag');try{s.setPointerCapture(e.pointerId)}catch(x){}}s.scrollLeft=sl-dx}});
+ const end=()=>{down=false;s.classList.remove('drag')};
+ s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+ s.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
+ return upd;
+}
+let vio=null;
+function renderStage(){
+ const p=P.find(x=>x.id===cur);
+ const wide=p.land||p.web;
+ st.className='stage'+(wide?' wide':'');
+ st.style.backgroundImage=`url(media/bg/${p.bg}.webp)`;
+ const vid=`<video src="media/${p.s}.mp4" autoplay muted loop playsinline preload="auto"></video>`;
+ const dev=p.web?`<div class="mon"><div class="scr">${vid}</div><div class="stand"></div></div>`:p.pl==='ios'?`<div class="iphone"><div class="scr">${vid}</div></div>`:`<div class="droid${p.land?' land':''}">${vid}</div>`;
+ const ban=(p.banner===null||(!p.banner&&!p.b))?'':`<img class="banner" src="${p.banner||`media/${p.s}_${p.b}.webp`}" alt="${p.n}">`;
+ const feats=p.f?`<ul class="feats">${p.f.ru.map((x,i)=>`<li>${T({ru:x,en:p.f.en[i]})}</li>`).join('')}</ul>`:'';
+ const tags=p.g.ru.map((g,i)=>`<span class="tag">${T({ru:g,en:p.g.en[i]})}</span>`).join('');
+ const info=`<div class="info">
+  <div class="top"><img src="${icon(p)}" alt=""><div><h3>${p.n}</h3><div class="tags"><span class="tag k">${T(TYPE[p.t])}</span><span class="tag p">${plName(p)}</span>${tags}</div></div></div>
+  <p>${T(p.d)}</p>${p.story?`<div class="story">${T(p.story)}</div>`:''}${feats}
+  <div class="role"><b>${T({ru:'Моя роль:',en:'My role:'})}</b>${T(p.role||R)}</div>
+  ${wide?'':ban}
+ </div>`;
+ const sh=shots(p);
+ const cls=p.strip||(p.pl==='ios'?'tall':'');
+ const strip=`<div class="strip-wrap"><div class="strip-box"><button class="side l" data-d="-1" aria-label="Back">‹</button><div class="strip ${cls}" id="strip">${sh.map((s,i)=>`<img src="${s}" alt="${p.n} ${i+1}" loading="lazy" draggable="false">`).join('')}</div><button class="side r" data-d="1" aria-label="Next">›</button></div></div>`;
+ st.innerHTML=`<div class="st-in">${dev}${wide?`<div class="info">${info.replace('<div class="info">','<div style="display:contents">')}${ban}</div>`:info}</div>${strip}`;
+ st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop');
+ const s=document.getElementById('strip');makeDrag(s,st.querySelector('.side.l'),st.querySelector('.side.r'));
+ const v=st.querySelector('video');if(vio)vio.disconnect();
+ vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{threshold:.1});vio.observe(v);
+}
+function pick(id){cur=id;lv.querySelectorAll('.lvl').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));renderStage();try{history.replaceState(null,'','#'+id)}catch(e){}}
+lv.addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)pick(b.dataset.id)});
+const lvBox=lv.parentElement,lvUpd=makeDrag(lv,lvBox.querySelector('.side.l'),lvBox.querySelector('.side.r'));
+lvBox.querySelectorAll('.side').forEach(b=>b.addEventListener('click',()=>stepTo(lv,+b.dataset.lv)));
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filter=c.dataset.f;
+ chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderLevels();renderStage();lv.scrollLeft=0;setTimeout(lvUpd,50);});
+st.addEventListener('click',e=>{
+ const a=e.target.closest('.side');
+ if(a){stepTo(document.getElementById('strip'),+a.dataset.d);return}
+ const im=e.target.closest('.strip img');if(im){document.getElementById('lbi').src=im.src;lb.classList.add('on')}
+});
+const lb=document.getElementById('lb');
+const closeLb=()=>lb.classList.remove('on');
+document.getElementById('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLb();closeModal()}});
+
+document.addEventListener('click',e=>{const b=e.target.closest('.morebtn');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+
+/* ---------- language ---------- */
+function setLang(l){html.dataset.lang=l;html.lang=l;document.title=l==='ru'?'Алексей Брущенко · Портфолио':'Aleksei Brushchenko · Portfolio';
+ document.getElementById('langcur').textContent=l.toUpperCase();renderLangs();try{localStorage.setItem('lang',l)}catch(e){}
+ if(curB&&offer.classList.contains('on')&&!document.getElementById('done')?.classList.contains('on')){saveDraft();renderOffer()}}
+const LANGS=[['ru','Русский'],['en','English']];
+const langEl=document.getElementById('lang'),langMenu=document.getElementById('langmenu');
+function renderLangs(){langMenu.innerHTML=LANGS.map(([c,n])=>`<li role="option" tabindex="0" data-l="${c}" aria-selected="${html.dataset.lang===c}">${n}<small>${c.toUpperCase()}</small></li>`).join('')}
+document.getElementById('langbtn').addEventListener('click',e=>{e.stopPropagation();const on=langEl.classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',on)});
+langMenu.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;setLang(li.dataset.l);langEl.classList.remove('on')});
+langMenu.addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li){setLang(li.dataset.l);langEl.classList.remove('on')}}});
+document.addEventListener('click',e=>{if(!langEl.contains(e.target))langEl.classList.remove('on')});
+let l0='ru';try{l0=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().startsWith('ru')?'ru':'en')}catch(e){}
+setLang(l0);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy=mail]');if(!b)return;
+ try{await navigator.clipboard.writeText(MAIL);b.innerHTML=T({ru:'Скопировано',en:'Copied'})}catch(err){b.textContent=MAIL}});
+
+/* ---------- nav + reveal ---------- */
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+const h=location.hash.slice(1);if(P.some(p=>p.id===h))cur=h;
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k!==cur&&P.some(p=>p.id===k)){filter='all';chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));renderLevels();pick(k)}});
+renderLevels();renderStage();
+{const el=document.getElementById('t-'+cur);if(el&&el.offsetLeft>lv.clientWidth*.6)lv.scrollLeft=el.offsetLeft-lv.clientWidth/2;setTimeout(lvUpd,100)}
+const countUp=el=>el.querySelectorAll('[data-count]').forEach(c=>{const n=+c.dataset.count,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);c.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+const io=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;
+ if(en.isIntersecting){if(!el.classList.contains('in')){el.classList.add('in');countUp(el)}}
+ else if(en.boundingClientRect.top>0&&!el.matches('#tree,#fork,.lv'))el.classList.remove('in')}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+window.__io=io;
+document.querySelectorAll('.rv,#tree,#fork').forEach(el=>io.observe(el));
+const gio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('open'),400);gio.unobserve(en.target)}}),{threshold:.6});
+document.querySelectorAll('.gate').forEach(el=>gio.observe(el));
+}
+</script>
+</body>
+</html>
