@@ -64,7 +64,9 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .tagline{display:block;font:clamp(16px,1.6vw,21px) "Russo One",sans-serif;color:var(--gold);margin-top:16px;text-shadow:2px 2px 0 #000}
 .name{display:block;font:clamp(18px,1.9vw,24px) "Russo One",sans-serif;color:var(--teal);margin-top:6px;text-shadow:2px 2px 0 #000}
 .lead{font-size:clamp(17px,1.5vw,19px);max-width:34em;margin:20px 0 28px;color:#efe9fb}
-.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;margin-bottom:30px}
+.hud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.4fr);gap:10px;margin:-6px -8px 18px;padding:6px 8px 12px;overflow:hidden}
+.hud>div{opacity:0;transform:translateY(-115%);transition:opacity .35s ease,transform .8s cubic-bezier(.2,.9,.3,1.25);transition-delay:calc(var(--i,0)*110ms)}
+.hud.in>div{opacity:1;transform:none}
 .hud div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px}
 .hud div:nth-child(2){border-left-color:var(--teal)}.hud div:nth-child(3){border-left-color:var(--gold)}.hud div:nth-child(4){border-left-color:var(--violet)}
 .hud b{display:block;font:clamp(20px,2.2vw,30px)/1.1 "Russo One",sans-serif}
@@ -395,7 +397,7 @@ h2.rv.in::after{transform:none}
  .side{display:none}
  .lvl-box,.strip-box{padding:0}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.node{opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.node,.hud>div{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -426,10 +428,10 @@ h2.rv.in::after{transform:none}
    <span class="name ru">Алексей Брущенко</span><span class="name en">Aleksei Brushchenko</span></h1>
   <p class="lead rv" data-d="left" style="--i:2"><span class="ru">Придумываю игры и приложения с нуля, проектирую, собираю с помощью ИИ и довожу до релиза. Развиваю существующие продукты, выстраиваю процессы и связываю дизайн, разработку и цели бизнеса.</span><span class="en">I invent games and apps from scratch, design them, build them with AI and take them to release. I grow existing products, build processes and connect design, development and business goals.</span></p>
   <div class="hud">
-   <div class="rv" data-d="drop" style="--i:3"><b><span data-count="5">5</span> <span class="ru">лет</span><span class="en">years</span></b><small class="ru">в мобильной разработке</small><small class="en">in mobile development</small></div>
-   <div class="rv" data-d="drop" style="--i:4"><b><span data-count="200">200</span>+</b><small class="ru">проектов с командами фрилансеров</small><small class="en">projects with freelance teams</small></div>
-   <div class="rv" data-d="drop" style="--i:5"><b><span data-count="100">100</span>+</b><small class="ru">проектов собрал сам с ИИ</small><small class="en">projects built solo with AI</small></div>
-   <div class="rv" data-d="drop" style="--i:6"><b class="ru">4&nbsp;часа –&nbsp;2&nbsp;дня</b><b class="en">4&nbsp;hours –&nbsp;2&nbsp;days</b><small class="ru">на небольшой проект с ИИ вместо недель и месяцев с фрилансерами</small><small class="en">for a small project with AI, instead of weeks or months with freelancers</small></div>
+   <div style="--i:0"><b><span data-count="5">5</span> <span class="ru">лет</span><span class="en">years</span></b><small class="ru">в мобильной разработке</small><small class="en">in mobile development</small></div>
+   <div style="--i:1"><b><span data-count="200">200</span>+</b><small class="ru">проектов с командами фрилансеров</small><small class="en">projects with freelance teams</small></div>
+   <div style="--i:2"><b><span data-count="100">100</span>+</b><small class="ru">проектов собрал сам с ИИ</small><small class="en">projects built solo with AI</small></div>
+   <div style="--i:3"><b class="ru">4&nbsp;часа –&nbsp;2&nbsp;дня</b><b class="en">4&nbsp;hours –&nbsp;2&nbsp;days</b><small class="ru">на небольшой проект с ИИ вместо недель и месяцев с фрилансерами</small><small class="en">for a small project with AI, instead of weeks or months with freelancers</small></div>
   </div>
   <div class="ctas rv" data-d="up" style="--i:7">
    <a class="btn" href="#work">▶ <span class="ru">Смотреть проекты</span><span class="en">See projects</span></a>
@@ -980,6 +982,7 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;
 const io2=new IntersectionObserver(es=>es.forEach(en=>{const el=en.target;if(!en.isIntersecting&&en.boundingClientRect.top>innerHeight&&!el.matches('#bwrap,.lv'))el.classList.remove('in')}),{rootMargin:'0px 0px 180px 0px'});
 window.__io={observe:el=>{io.observe(el);io2.observe(el)}};
 document.querySelectorAll('.rv,#bwrap').forEach(el=>window.__io.observe(el));
+{const hud=document.querySelector('.hud');if(hud)new IntersectionObserver(([en])=>{if(en.isIntersecting){if(!hud.classList.contains('in')){hud.classList.add('in');setTimeout(()=>countUp(hud),250)}}else hud.classList.remove('in')},{threshold:.35}).observe(hud)}
 const gio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('open'),400);gio.unobserve(en.target)}}),{threshold:.6});
 document.querySelectorAll('.gate').forEach(el=>gio.observe(el));
 }
