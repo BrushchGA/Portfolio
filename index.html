@@ -389,7 +389,10 @@ footer{background:#0b0715;color:var(--mute);text-align:center;font-size:13px;pad
 .modal{position:fixed;inset:0;z-index:70;background:rgba(5,3,10,.86);display:none;place-items:center;padding:16px}
 .modal.on{display:grid}
 .modal .box{width:min(560px,100%);padding:clamp(20px,3vw,32px);animation:pop .4s ease;text-align:left;position:relative}
-.modal h3{font-size:clamp(24px,3vw,32px);text-shadow:2px 2px 0 #000;margin-bottom:6px}
+.modal h3{font-size:clamp(24px,3vw,32px);text-shadow:2px 2px 0 #000;margin-bottom:6px;padding-right:58px}
+#frm .miss:focus{outline-color:#ff5a6e}
+#frm .miss{border-color:#ff5a6e!important;box-shadow:0 0 0 3px rgba(255,90,110,.22)!important;animation:shake .35s ease}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .modal .opts{display:grid;gap:10px;margin-top:18px}
 .modal .opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
 .modal .opt:hover{border-color:var(--gold);background:rgba(255,194,61,.12)}
@@ -803,6 +806,7 @@ if(matchMedia('(pointer:fine)').matches){
  tree.addEventListener('pointerleave',()=>key.classList.remove('on'));
  addEventListener('scroll',()=>key.classList.remove('on'),{passive:true});
 }
+offer.addEventListener('input',e=>{const x=e.target;if(x.classList&&x.classList.contains('miss')&&x.value.trim()){x.classList.remove('miss');x.removeAttribute('aria-invalid')}});
 offer.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){saveDraft();lastTab[curB]=t.dataset.tab;renderOffer()}});
 const lbl=(ff,lk)=>lk==='ru'?ff.ru:tr1(ff.en);
 function buildLines(fd,lk){const out=[];
@@ -824,7 +828,10 @@ offer.addEventListener('submit',async e=>{
  if(d.website)return;
  if(Date.now()-startT<4000){err.innerHTML=T({ru:'Слишком быстро. Проверьте поля и отправьте ещё раз.',en:'Too fast. Check the fields and send again.'});startT=0;return}
  const miss=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim());
- if(miss.length){err.innerHTML=T({ru:'Заполните обязательные поля.',en:'Please fill in the required fields.'});miss[0].focus();return}
+ f.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
+ if(miss.length){miss.forEach(x=>{x.classList.add('miss');x.setAttribute('aria-invalid','true')});
+  err.innerHTML=T({ru:'Заполните поля, выделенные красным:',en:'Please fill in the fields highlighted in red:'})+' <b>'+miss.length+'</b>';
+  miss[0].scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>miss[0].focus({preventScroll:true}),350);return}
  try{const last=+localStorage.getItem('sent_'+curB)||0;if(Date.now()-last<864e5){err.innerHTML=T({ru:'Вы уже отправляли заявку сегодня. Если нужно что-то добавить, напишите в Telegram.',en:'You already sent a request today. To add something, message me on Telegram.'});return}}catch(x){}
  const useW=WORKER_URL&&TS_SITEKEY&&!tsFailed;
  if(useW&&!tsToken){err.innerHTML=T({ru:'Подтвердите проверку «я не робот» над кнопкой.',en:'Please complete the "I am not a robot" check above the button.'});return}
