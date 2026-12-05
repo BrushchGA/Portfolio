@@ -235,7 +235,36 @@ textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .note{font-size:13px;color:var(--mute)}
-.done{display:none;padding:16px;border-radius:14px;background:rgba(45,226,208,.12);border:1px solid rgba(45,226,208,.45);margin-top:14px}
+.done{display:none;padding:18px;border-radius:16px;background:rgba(45,226,208,.12);border:1px solid rgba(45,226,208,.45);margin-top:14px}
+.done.on{animation:pop .45s ease both}
+.okbox{display:flex;gap:14px;align-items:center}
+.okic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#0d0b16;font:900 28px/1 Manrope,sans-serif;box-shadow:0 0 0 6px rgba(45,226,208,.18);animation:okpop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes okpop{from{transform:scale(0)}to{transform:none}}
+.okbox b{display:block;font:22px/1.2 "Russo One",sans-serif}
+.okbox p{margin:4px 0 0;color:#e7e0f5}
+#toast{position:fixed;left:50%;top:18px;z-index:200;transform:translate(-50%,-140%);display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:14px;background:#14101f;border:1.5px solid var(--teal);box-shadow:0 10px 40px rgba(0,0,0,.5);font-weight:800;transition:transform .45s cubic-bezier(.2,1.2,.4,1);max-width:calc(100vw - 24px)}
+#toast.on{transform:translate(-50%,0)}
+#toast i{font-style:normal;color:var(--teal);font-size:20px}
+.btn.busy{opacity:.6;pointer-events:none}
+.tsbox{margin:0 0 12px;min-height:65px}
+#likew{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:flex-end;gap:10px;opacity:0;transform:translateY(20px) scale(.8);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.3,.4,1)}
+#likew.show{opacity:1;transform:none;pointer-events:auto}
+#likebtn{position:relative;width:58px;height:58px;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:linear-gradient(145deg,#ff5fa2,#c2338a);box-shadow:0 8px 26px rgba(255,79,163,.45);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+#likebtn:hover{transform:scale(1.08)}
+#likebtn svg{width:28px;height:28px}
+#likebtn .hf{fill:none;stroke:#fff;stroke-width:2.2;transition:fill .25s}
+#likew.liked #likebtn .hf{fill:#fff}
+#likew.liked #likebtn{animation:lkpulse .6s ease}
+@keyframes lkpulse{30%{transform:scale(1.25)}60%{transform:scale(.92)}}
+#lkcount{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--gold);color:#14101f;font:900 12px/24px Manrope,sans-serif;display:none}
+#lkcount.on{display:block}
+.lkbub{max-width:250px;padding:12px 14px;border-radius:14px 14px 4px 14px;background:#1b1530;border:1.5px solid var(--pink);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;line-height:1.4;opacity:0;transform:translateX(10px);pointer-events:none;transition:opacity .3s,transform .3s}
+.lkbub.on{opacity:1;transform:none;pointer-events:auto}
+.lkbub b{color:var(--gold)}
+.lkburst{position:absolute;inset:0;pointer-events:none}
+.lkburst i{position:absolute;left:50%;top:50%;font-style:normal;color:#ff7ab8;font-size:14px;animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+@media(max-width:560px){footer{padding-bottom:84px!important}#likew{right:12px;bottom:12px}#likebtn{width:52px;height:52px}.lkbub{max-width:210px;font-size:13px}}
 .done.on{display:block}
 .done .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .fset{display:grid;gap:10px}
@@ -342,11 +371,17 @@ input[type=date]{color-scheme:dark}
 .startbtn{font:inherit;color:var(--pink);background:none;border:0;padding:0 .1em;cursor:pointer;text-shadow:5px 5px 0 #000;animation:startpulse 1.8s ease-in-out infinite;display:inline-block}
 .startbtn:hover{color:var(--gold);animation-duration:.9s}
 @keyframes startpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.cards{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:34px}
-.cc{display:flex;align-items:center;gap:14px;padding:16px 20px;text-decoration:none;min-height:72px;text-align:left}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:16px;margin-top:34px}
+.cc{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px 14px;padding:16px 18px;text-align:left}
 .cc .ic{width:44px;height:44px}
 .cc small{display:block;color:var(--mute);font-size:13px}
-.cc b{font-size:17px}
+.cc b{font-size:17px;overflow-wrap:anywhere}
+.cc .acts{grid-column:1/-1;display:flex;gap:8px}
+.cbtn{flex:1;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1.5px solid var(--line);background:none;color:#fff;font:800 13px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.cbtn:hover{border-color:var(--c,#fff)}
+.cbtn.main{background:var(--c);border-color:var(--c);color:#14101f}
+.cbtn.ok{border-color:var(--teal);color:var(--teal)}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
 footer{background:#0b0715;color:var(--mute);text-align:center;font-size:13px;padding:22px 16px}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(5,3,10,.86);display:none;place-items:center;padding:16px}
 .modal.on{display:grid}
@@ -498,15 +533,17 @@ h2.rv.in::after{transform:none}
  <h2 class="press rv" data-d="zoom"><span class="ru">Нажмите</span><span class="en">Press</span> <button class="startbtn" id="startbtn">START</button></h2>
  <p class="sub rv" data-d="up" style="--i:1;margin-inline:auto"><span class="ru">Ищете геймдизайнера или креативного директора? Человека, который придумает игру или приложение, соберёт каркас для команды и будет вести продукт дальше? Или того, кто поможет развивать уже существующий проект? Давайте поговорим.</span><span class="en">Looking for a game designer or creative director? Someone to invent a game or app, build the framework for a team and lead the product onward? Or someone to grow a product you already have? Let's talk.</span></p>
  <div class="cards">
-  <a class="cc panel rv" data-d="left" style="--i:2" href="https://t.me/Brushch_GA" target="_blank" rel="noopener">
+  <div class="cc panel rv" data-d="left" style="--i:2;--c:#27a7e7">
    <span class="ic" style="background:#27a7e7"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5ZM9.4 13.6l9.3-5.9c.4-.3.8-.1.5.2l-7.6 6.9-.3 3.2-1.9-4.4Z"/></svg></span>
-   <span><small>Telegram</small><b>@Brushch_GA</b></span></a>
-  <div class="cc panel rv" data-d="right" style="--i:3">
+   <span><small>Telegram</small><b>@Brushch_GA</b></span>
+   <span class="acts"><a class="cbtn main" href="https://t.me/Brushch_GA" target="_blank" rel="noopener"><span class="ru">Написать</span><span class="en">Write</span></a><button class="cbtn" data-copy="tg"><span class="ru">Копировать</span><span class="en">Copy</span></button></span></div>
+  <div class="cc panel rv" data-d="right" style="--i:3;--c:var(--pink)">
    <span class="ic" style="background:var(--pink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
    <span><small>Email</small><b class="mail"></b></span>
-   <button class="copy" data-copy="mail"><span class="ru">Копировать</span><span class="en">Copy</span></button></div>
- </div>
-</div></section>
+   <span class="acts"><a class="cbtn main mailto"><span class="ru">Написать</span><span class="en">Write</span></a><button class="cbtn" data-copy="mail"><span class="ru">Копировать</span><span class="en">Copy</span></button></span></div>
+ </div></section>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="likew"><div class="lkbub" id="lkbub"></div><button id="likebtn" aria-label="Like"><svg viewBox="0 0 24 24"><path class="hf" d="M12 20.5s-7.5-4.6-9.4-9.6C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.4 1.1 4.1 2.4.7-1.3 2.1-2.4 4.1-2.4 3.3 0 5.5 3.1 4.3 6.4-1.9 5-9.4 9.6-9.4 9.6Z"/></svg><span id="lkcount"></span><span class="lkburst" id="lkburst"></span></button></div>
 <footer>© 2026 <span class="ru">Алексей Брущенко</span><span class="en">Aleksei Brushchenko</span></footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -535,6 +572,9 @@ h2.rv.in::after{transform:none}
 <script>
 {
 const FORM_ENDPOINT='https://api.web3forms.com/submit',FORM_KEY='32deb480-1916-4718-aa94-d20c3874054e';
+/* Cloudflare Worker (Telegram + captcha + likes). Empty = not connected yet */
+const WORKER_URL='',TS_SITEKEY='';
+const VID=(()=>{try{let v=localStorage.getItem('vid');if(!v){v=Math.random().toString(36).slice(2,10);localStorage.setItem('vid',v)}return v}catch(e){return ''}})();
 const MAIL=['brushch98','gmail.com'].join('@');
 const TG='https://t.me/Brushch_GA';
 const html=document.documentElement;
@@ -549,7 +589,7 @@ function applyLang(root){if(!root||!root.querySelectorAll)return;const els=[...r
 new MutationObserver(ms=>{if(L()==='ru'||L()==='en'||!DICT[L()])return;for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)applyLang(n)}).observe(document.documentElement,{childList:true,subtree:true});
 const icn=(c,p,sz)=>`<span class="ic" style="background:${c}"><svg width="${sz||24}" height="${sz||24}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
 const lockSvg=`<svg viewBox="0 0 48 56" aria-hidden="true"><g class="sparks" stroke="#ffe28a" stroke-width="2.6" stroke-linecap="round"><path d="M24 4v-6M24 60v6M-2 32h-6M50 32h6M5 13l-4-4M43 13l4-4M5 51l-4 4M43 51l4 4"/></g><path class="shackle" d="M14 27v-9a10 10 0 0 1 20 0v9" fill="none" stroke="url(#lkS)" stroke-width="6" stroke-linecap="round"/><rect x="5" y="25" width="38" height="29" rx="9" fill="#6b3f00"/><rect x="5" y="24" width="38" height="28" rx="9" fill="url(#lkB)"/><rect x="9" y="27" width="30" height="6" rx="3" fill="#fff" opacity=".35"/><circle cx="24" cy="37" r="4.2" fill="#5a3500"/><rect x="22.3" y="39" width="3.4" height="7.5" rx="1.7" fill="#5a3500"/></svg>`;
-document.querySelectorAll('.mail').forEach(e=>e.textContent=MAIL);
+document.querySelectorAll('.mail').forEach(e=>e.textContent=MAIL);document.querySelectorAll('.mailto').forEach(e=>e.href='mailto:'+MAIL);
 document.getElementById('lockdown').innerHTML=lockSvg;
 
 const PERKS=[
@@ -722,7 +762,7 @@ function renderOffer(){
   body=`<form id="frm" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
    <label class="full">${T({ru:'Что вам интересно?',en:'What are you interested in?'})}<select name="topic"><option>${tx({ru:'Путь в геймдев с нуля',en:'Getting into game dev from zero'})}</option><option>${tx({ru:'Работа с ИИ: принципы, а не шаблоны',en:'Working with AI: principles, not templates'})}</option><option>${tx({ru:'Геймдизайн и создание продуктов',en:'Game design and building products'})}</option><option>${tx({ru:'Просто следить за развитием',en:'Just follow the journey'})}</option></select></label>
    <label class="full">${T({ru:'Email, чтобы я сообщил о запуске *',en:'Email so I can tell you about the launch *'})}<input name="contact" type="email" required maxlength="120"></label>
-   <div class="full"><div class="err" id="ferr"></div><button class="btn" type="submit">♥ ${T({ru:'Хочу, открой эту ветку',en:'I want this, unlock the branch'})}</button></div></form>`;
+   <div class="full">${TS_SITEKEY?'<div class="tsbox" id="tsbox"></div>':''}<div class="err" id="ferr"></div><button class="btn" type="submit">♥ ${T({ru:'Хочу, открой эту ветку',en:'I want this, unlock the branch'})}</button></div></form>`;
  }else{
   const tabs=b.id==='team'?[['vac',{ru:'Собеседование или вакансия',en:'Interview or vacancy'}],['offer',{ru:'Сделать оффер',en:'Make an offer'}]]:[['project',{ru:'Описать задачу',en:'Describe the task'}],['offer',{ru:'Сделать оффер',en:'Make an offer'}]];
   curTab=lastTab[b.id]||tabs[0][0];
@@ -730,12 +770,18 @@ function renderOffer(){
   body=`<div class="tabs" role="tablist" style="margin-bottom:12px">${tabs.map(t=>`<button class="tab" role="tab" data-tab="${t[0]}" aria-selected="${t[0]===curTab}">${T(t[1])}</button>`).join('')}</div>
    <p class="note" style="margin:0 0 14px">${curTab==='vac'?T({ru:'Пригласите на собеседование или пришлите вакансию: я изучу её и отвечу.',en:'Invite me to an interview or send the vacancy: I\'ll study it and reply.'}):curTab==='offer'?T({ru:'Если я вам уже подхожу, опишите условия. Детали обсудим.',en:'If I already fit, describe the terms. We\'ll discuss the details.'}):T({ru:'Расскажите о проекте, и обсудим, как его реализовать.',en:'Tell me about the project and we\'ll discuss how to build it.'})}</p>
    <form id="frm" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">${SETS[curTab].map(field).join('')}
-   <div class="full"><div class="err" id="ferr"></div><button class="btn" type="submit">➤ ${T({ru:'Отправить',en:'Send'})}</button> <span class="note">${T({ru:'* обязательные поля',en:'* required'})}</span></div></form>`;
+   <div class="full">${TS_SITEKEY?'<div class="tsbox" id="tsbox"></div>':''}<div class="err" id="ferr"></div><button class="btn" type="submit">➤ ${T({ru:'Отправить',en:'Send'})}</button> <span class="note">${T({ru:'* обязательные поля',en:'* required'})}</span></div></form>`;
  }
  offer.innerHTML=`<h3 style="color:${b.c}">${T(b.t)}</h3><p class="intro">${T(b.intro)}</p>${b.learn?'':direct}${body}<div class="done" id="done"></div>`;
  loadDraft();
  startT=Date.now();
+ if(TS_SITEKEY)mountTs();
 }
+let tsToken='',tsId=null,tsFailed=false;
+function loadTs(){return window.turnstile?Promise.resolve():new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;sc.onload=res;sc.onerror=rej;document.head.append(sc)})}
+async function mountTs(){tsToken='';const box=document.getElementById('tsbox');if(!box)return;
+ try{await loadTs();if(!document.body.contains(box))return;tsId=turnstile.render(box,{sitekey:TS_SITEKEY,theme:'dark',callback:t=>{tsToken=t},'expired-callback':()=>{tsToken=''},'error-callback':()=>{tsToken=''}})}catch(x){tsFailed=true;box.remove()}}
+function resetTs(){tsToken='';try{if(window.turnstile&&tsId!=null)turnstile.reset(tsId)}catch(x){}}
 offer.addEventListener('input',saveDraft);offer.addEventListener('change',saveDraft);
 function unlock(btn){
  const id=btn.dataset.id;
@@ -755,6 +801,20 @@ if(matchMedia('(pointer:fine)').matches){
  addEventListener('scroll',()=>key.classList.remove('on'),{passive:true});
 }
 offer.addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){saveDraft();lastTab[curB]=t.dataset.tab;renderOffer()}});
+const lbl=(ff,lk)=>lk==='ru'?ff.ru:tr1(ff.en);
+function buildLines(fd,lk){const out=[];
+ for(const k of (SETS[curTab]||['topic','contact'])){const ff=F[k];const v=(fd.get(k)||'').toString().trim();
+  if(k==='format'){out.push([lbl(ff,lk),`${v}${fd.get('official')?' + '+lbl(ff.check,lk):''}`]);continue}
+  if(k==='when'){const t=(fd.get('when_time')||'').toString().trim();if(v||t)out.push([lbl(ff,lk),[v,t].filter(Boolean).join(', ')]);continue}
+  if(k==='salary'){if(v)out.push([lbl(ff,lk),`${v} (${fd.get('tax')})`]);continue}
+  if(k==='bonus'){const l=fd.getAll('bonus');const o=(fd.get('bonus_other')||'').toString().trim();if(o)l.push(o);if(l.length)out.push([lbl(ff,lk),l.join(', ')]);continue}
+  if(v)out.push([ff?lbl(ff,lk):k==='topic'?lbl({ru:'Интерес',en:'Interest'},lk):k,v])}
+ return out}
+const KIND={vac:'Приглашение на собеседование',offer:'Оффер',project:'Описание задачи',learn:'Лист ожидания: подкаст и канал'};
+const EMO={team:'🎯',grow:'🌱',turnkey:'🔑',learn:'🎙'};
+let lastMsg=null;
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(html){const t=document.getElementById('toast');t.innerHTML='<i>✓</i>'+html;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),4200)}
 offer.addEventListener('submit',async e=>{
  e.preventDefault();const f=e.target,err=document.getElementById('ferr'),done=document.getElementById('done');
  const d=Object.fromEntries(new FormData(f));
@@ -763,30 +823,48 @@ offer.addEventListener('submit',async e=>{
  const miss=[...f.querySelectorAll('[required]')].filter(x=>!x.value.trim());
  if(miss.length){err.innerHTML=T({ru:'Заполните обязательные поля.',en:'Please fill in the required fields.'});miss[0].focus();return}
  try{const last=+localStorage.getItem('sent_'+curB)||0;if(Date.now()-last<864e5){err.innerHTML=T({ru:'Вы уже отправляли заявку сегодня. Если нужно что-то добавить, напишите в Telegram.',en:'You already sent a request today. To add something, message me on Telegram.'});return}}catch(x){}
+ const useW=WORKER_URL&&TS_SITEKEY&&!tsFailed;
+ if(useW&&!tsToken){err.innerHTML=T({ru:'Подтвердите проверку «я не робот» над кнопкой.',en:'Please complete the "I am not a robot" check above the button.'});return}
  err.textContent='';
- const b=BR.find(x=>x.id===curB);
- const fd=new FormData(f),lines=[];
- for(const k of (SETS[curTab]||['topic','contact'])){const ff=F[k];const v=(fd.get(k)||'').toString().trim();
-  if(k==='format'){lines.push(`${ff[Le()]}: ${v}${fd.get('official')?' + '+ff.check[Le()]:''}`);continue}
-  if(k==='when'){const t=(fd.get('when_time')||'').toString().trim();if(v||t)lines.push(`${ff[Le()]}: ${[v,t].filter(Boolean).join(', ')}`);continue}
-  if(k==='salary'){if(v)lines.push(`${ff[Le()]}: ${v} (${fd.get('tax')})`);continue}
-  if(k==='bonus'){const l=fd.getAll('bonus');const o=(fd.get('bonus_other')||'').toString().trim();if(o)l.push(o);if(l.length)lines.push(`${ff[Le()]}: ${l.join(', ')}`);continue}
-  if(v)lines.push(`${ff?ff[Le()]:k==='topic'?tx({ru:'Интерес',en:'Interest'}):k}: ${v}`)}
- const subj=`[${b.t[Le()]}] ${b.learn?'Waitlist':(curTab==='offer'?'Offer':curTab==='vac'?'Interview':'Project')} — ${d.company||d.contact}`;
- const text=lines.join('\n');
- let sent=false;
- if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:subj,message:text,botcheck:''})});sent=r.ok}catch(x){}}
- try{localStorage.setItem('sent_'+curB,Date.now())}catch(x){}
- f.style.display='none';
- if(sent){done.innerHTML=T({ru:'Готово! Заявка у меня. Отвечу в течение пары дней.',en:'Done! I\'ve got your request and will reply within a couple of days.'})}
- else{
-  done.innerHTML=`<b>${T({ru:'Сообщение готово.',en:'Your message is ready.'})}</b> ${T({ru:'Отправьте его удобным способом:',en:'Send it the way you prefer:'})}<pre id="msgtxt" style="white-space:pre-wrap;font:14px Manrope,sans-serif;margin:12px 0 0;color:#e7e0f5">${text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</pre>
-   <div class="row"><a class="btn alt" style="min-height:44px" href="mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}">${T({ru:'Открыть почту',en:'Open email'})}</a><a class="btn ghost" style="min-height:44px" href="${TG}" target="_blank" rel="noopener">Telegram</a><button class="copy" id="copymsg">${T({ru:'Скопировать текст',en:'Copy text'})}</button></div>
+ const btn=f.querySelector('[type=submit]');btn.classList.add('busy');
+ const b=BR.find(x=>x.id===curB),fd=new FormData(f);
+ const ru=buildLines(fd,'ru'),mine=buildLines(fd,L());
+ const subj=`[${b.t.ru}] ${KIND[curTab]||''} — ${d.company||d.contact}`;
+ const textRu=ru.map(([k,v])=>`${k}: ${v}`).join('\n');
+ lastMsg={subj,text:`${tx(b.t)}\n\n${mine.map(([k,v])=>`${k}: ${v}`).join('\n')}`};
+ let tgOk=null,block='';
+ if(useW){try{const r=await fetch(WORKER_URL+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tsToken,vid:VID,title:b.t.ru,kind:KIND[curTab]||'',emoji:EMO[b.id]||'📩',contact:d.contact||'',lang:L(),fill:Math.round((Date.now()-startT)/1000),fields:ru})});
+   const j=await r.json().catch(()=>({}));tgOk=!!j.ok;if(!j.ok&&['banned','captcha','limit'].includes(j.error))block=j.error}catch(x){tgOk=null}
+  resetTs()}
+ if(block){btn.classList.remove('busy');err.innerHTML=block==='captcha'?T({ru:'Проверка «я не робот» не прошла. Пройдите её ещё раз и отправьте.',en:'The "I am not a robot" check failed. Please complete it again and send.'}):block==='limit'?T({ru:'Сегодня с вашего адреса уже было много заявок. Напишите мне в Telegram.',en:'Too many requests from your address today. Please message me on Telegram.'}):T({ru:'Отправка заявок с этого устройства недоступна.',en:'Sending requests from this device is not available.'});return}
+ let mailOk=false;
+ if(FORM_ENDPOINT){try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:subj,from_name:'Портфолио',message:textRu+(VID?`\n\nID посетителя: ${VID}`:''),botcheck:''})});mailOk=r.ok}catch(x){}}
+ const sent=tgOk||mailOk;
+ btn.classList.remove('busy');
+ const acts=`<div class="row"><button class="copy" id="copymsg">${T({ru:'Скопировать заявку',en:'Copy the request'})}</button><button class="copy" id="dlmsg">${T({ru:'Скачать файлом (.txt)',en:'Download as a file (.txt)'})}</button></div>`;
+ if(sent){
+  try{localStorage.setItem('sent_'+curB,Date.now())}catch(x){}
+  f.style.display='none';
+  done.innerHTML=`<div class="okbox"><span class="okic">✓</span><div><b>${T({ru:'Заявка отправлена!',en:'Request sent!'})}</b><p>${T({ru:'Спасибо! Я получил её и отвечу в течение пары дней.',en:'Thank you! I\'ve got it and will reply within a couple of days.'})}</p></div></div>
+   <p class="note" style="margin:14px 0 0">${T({ru:'Если захотите что-то дополнить или написать мне сами, сохраните заявку: её можно вставить в письмо или сообщение в Telegram.',en:'If you want to add something or write to me yourself, save the request: you can paste it into an email or a Telegram message.'})}</p>${acts}`;
+  toast(T({ru:'Заявка отправлена',en:'Request sent'}));
+ }else{
+  f.style.display='none';
+  done.innerHTML=`<b>${T({ru:'Сообщение готово.',en:'Your message is ready.'})}</b> ${T({ru:'Отправьте его удобным способом:',en:'Send it the way you prefer:'})}<pre id="msgtxt" style="white-space:pre-wrap;font:14px Manrope,sans-serif;margin:12px 0 0;color:#e7e0f5">${esc(lastMsg.text)}</pre>
+   <div class="row"><a class="btn alt" style="min-height:44px" href="mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lastMsg.text)}">${T({ru:'Открыть почту',en:'Open email'})}</a><a class="btn ghost" style="min-height:44px" href="${TG}" target="_blank" rel="noopener">Telegram</a></div>${acts}
    <p class="note" style="margin:10px 0 0">${T({ru:'Почта:',en:'Email:'})} ${MAIL}</p>`;
  }
  done.classList.add('on');
+ setTimeout(()=>done.scrollIntoView({behavior:'smooth',block:'center'}),60);
 });
-offer.addEventListener('click',async e=>{const b=e.target.closest('#copymsg');if(!b)return;try{await navigator.clipboard.writeText(document.getElementById('msgtxt').textContent);b.innerHTML=T({ru:'Скопировано',en:'Copied'})}catch(x){}});
+function fileText(){if(!lastMsg)return'';const dt=new Date().toLocaleString();
+ return `${tx({ru:'Заявка для Алексея Брущенко',en:'Request for Aleksei Brushchenko'})}\n${dt}\n\n${lastMsg.text}\n\n———\nTelegram: @Brushch_GA\nEmail: ${MAIL}\n${location.origin+location.pathname}`}
+offer.addEventListener('click',async e=>{
+ const c=e.target.closest('#copymsg');
+ if(c){try{await navigator.clipboard.writeText(fileText());c.innerHTML=T({ru:'Скопировано ✓',en:'Copied ✓'})}catch(x){}return}
+ const dl=e.target.closest('#dlmsg');
+ if(dl){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([fileText()],{type:'text/plain;charset=utf-8'}));a.download='request-aleksei-brushchenko-'+new Date().toISOString().slice(0,10)+'.txt';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+});
 function goBranch(id,tab){const btn=tree.querySelector(`[data-id="${id}"]`);if(!btn)return;if(tab){saveDraft();lastTab[id]=tab}
  document.getElementById('branches').scrollIntoView({behavior:'smooth',block:'start'});
  setTimeout(()=>{if(opened.has(id)&&curB===id){renderOffer();offer.classList.add('on')}else unlock(btn)},700);}
@@ -958,8 +1036,34 @@ langMenu.addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.cl
 document.addEventListener('click',e=>{if(!langEl.contains(e.target))langEl.classList.remove('on')});
 let l0='ru';try{const nl=(navigator.language||'').toLowerCase().slice(0,2),nl2=nl==='hr'||nl==='bs'||nl==='me'?'sr':nl;l0=localStorage.getItem('lang')||(LANGS.some(x=>x[0]===nl2)?nl2:'en')}catch(e){}
 setLang(l0);
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy=mail]');if(!b)return;
- try{await navigator.clipboard.writeText(MAIL);b.innerHTML=T({ru:'Скопировано',en:'Copied'})}catch(err){b.textContent=MAIL}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+ const v=b.dataset.copy==='tg'?'@Brushch_GA':MAIL;
+ if(!b.__orig)b.__orig=b.innerHTML;
+ try{await navigator.clipboard.writeText(v);b.innerHTML=T({ru:'Скопировано ✓',en:'Copied ✓'});b.classList.add('ok')}catch(err){b.textContent=v}
+ clearTimeout(b.__t);b.__t=setTimeout(()=>{b.innerHTML=b.__orig;b.classList.remove('ok');applyLang(b)},2000)});
+/* ---------- like ---------- */
+{const W=document.getElementById('likew'),btn=document.getElementById('likebtn'),bub=document.getElementById('lkbub'),cnt=document.getElementById('lkcount');
+ const liked=()=>{try{return localStorage.getItem('liked')==='1'}catch(e){return false}};
+ let bubT;const say=(html,ms=6000)=>{bub.innerHTML=html;bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)};
+ const showCount=n=>{if(n>0){cnt.textContent=n>999?Math.round(n/100)/10+'k':n;cnt.classList.add('on')}};
+ if(liked()){W.classList.add('liked');if(WORKER_URL)fetch(WORKER_URL+'/likes').then(r=>r.json()).then(j=>showCount(j.count)).catch(()=>{})}
+ const onScroll=()=>{W.classList.toggle('show',scrollY>innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const hint=()=>{let seen=false;try{seen=localStorage.getItem('lkhint')==='1';localStorage.setItem('lkhint','1')}catch(e){}
+  if(!seen&&!liked()&&W.classList.contains('show'))say(T({ru:'Нравится, как оформлено портфолио? Поставьте лайк, мне будет приятно это узнать.',en:'Like how the portfolio looks? Tap the heart, I\'d be glad to know.'}),9000)};
+ const path=document.getElementById('path');
+ if(path&&window.IntersectionObserver){const ho=new IntersectionObserver(([en])=>{if(en.isIntersecting){ho.disconnect();setTimeout(hint,800)}},{threshold:.25});ho.observe(path)}
+ const burst=()=>{const bx=document.getElementById('lkburst');bx.innerHTML=Array.from({length:8},(_,i)=>{const a=i/8*Math.PI*2;return `<i style="--x:${Math.cos(a)*46}px;--y:${Math.sin(a)*46}px">♥</i>`}).join('');setTimeout(()=>bx.innerHTML='',900)};
+ btn.addEventListener('click',async()=>{
+  if(liked()){say(T({ru:'Вы уже оценили портфолио. Спасибо!',en:'You already liked the portfolio. Thank you!'})+(cnt.textContent?` ${T({ru:'Всего лайков:',en:'Total likes:'})} <b>${cnt.textContent}</b>`:''));return}
+  try{localStorage.setItem('liked','1')}catch(e){}
+  W.classList.add('liked');burst();
+  if(!WORKER_URL){say(T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'}));return}
+  try{const r=await fetch(WORKER_URL+'/like',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const j=await r.json();showCount(j.count);
+   say(`${T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'})} ${T({ru:'Всего лайков:',en:'Total likes:'})} <b>${j.count}</b>`)}
+  catch(e){say(T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'}))}
+ });
+ document.addEventListener('click',e=>{if(!W.contains(e.target))bub.classList.remove('on')});
+}
 
 /* ---------- nav + reveal ---------- */
 const nav=document.getElementById('nav');
