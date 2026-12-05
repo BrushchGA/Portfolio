@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Алексей Брущенко · Портфолио</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -242,8 +244,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 @keyframes okpop{from{transform:scale(0)}to{transform:none}}
 .okbox b{display:block;font:22px/1.2 "Russo One",sans-serif}
 .okbox p{margin:4px 0 0;color:#e7e0f5}
-#toast{position:fixed;left:50%;top:18px;z-index:200;transform:translate(-50%,-140%);display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:14px;background:#14101f;border:1.5px solid var(--teal);box-shadow:0 10px 40px rgba(0,0,0,.5);font-weight:800;transition:transform .45s cubic-bezier(.2,1.2,.4,1);max-width:calc(100vw - 24px)}
-#toast.on{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;top:18px;z-index:200;transform:translate(-50%,calc(-100% - 60px));visibility:hidden;display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:14px;background:#14101f;border:1.5px solid var(--teal);box-shadow:0 10px 40px rgba(0,0,0,.5);font-weight:800;transition:transform .45s cubic-bezier(.2,1.2,.4,1),visibility 0s linear .45s;max-width:calc(100vw - 24px)}
+#toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.2,1.2,.4,1)}
 #toast i{font-style:normal;color:var(--teal);font-size:20px}
 .btn.busy{opacity:.6;pointer-events:none}
 .tsbox{margin:0 0 12px;min-height:65px}
@@ -256,7 +258,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 #likew.liked #likebtn .hf{fill:#fff}
 #likew.liked #likebtn{animation:lkpulse .6s ease}
 @keyframes lkpulse{30%{transform:scale(1.25)}60%{transform:scale(.92)}}
-#lkcount{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--gold);color:#14101f;font:900 12px/24px Manrope,sans-serif;display:none}
+#lkcount{position:absolute;top:-7px;right:-7px;min-width:26px;height:24px;border:2px solid #14101f;padding:0 6px;border-radius:12px;background:var(--gold);color:#14101f;font:900 12px/24px Manrope,sans-serif;display:none}
 #lkcount.on{display:block}
 .lkbub{max-width:250px;padding:12px 14px;border-radius:14px 14px 4px 14px;background:#1b1530;border:1.5px solid var(--pink);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;line-height:1.4;opacity:0;transform:translateX(10px);pointer-events:none;transition:opacity .3s,transform .3s}
 .lkbub.on{opacity:1;transform:none;pointer-events:auto}
@@ -1044,23 +1046,36 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 /* ---------- like ---------- */
 {const W=document.getElementById('likew'),btn=document.getElementById('likebtn'),bub=document.getElementById('lkbub'),cnt=document.getElementById('lkcount');
  const liked=()=>{try{return localStorage.getItem('liked')==='1'}catch(e){return false}};
- let bubT;const say=(html,ms=6000)=>{bub.innerHTML=html;bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)};
- const showCount=n=>{if(n>0){cnt.textContent=n>999?Math.round(n/100)/10+'k':n;cnt.classList.add('on')}};
- if(liked()){W.classList.add('liked');if(WORKER_URL)fetch(WORKER_URL+'/likes').then(r=>r.json()).then(j=>showCount(j.count)).catch(()=>{})}
+ let bubT,total=null;
+ const say=(html,ms=6000)=>{bub.innerHTML=html;bub.classList.add('on');clearTimeout(bubT);if(ms)bubT=setTimeout(()=>bub.classList.remove('on'),ms)};
+ const showCount=n=>{total=n;if(n>0){cnt.textContent=n>999?Math.round(n/100)/10+'k':n;cnt.classList.add('on')}else cnt.classList.remove('on')};
+ const totalLine=()=>total>0?`<br>${T({ru:'Всего лайков:',en:'Total likes:'})} <b>${total}</b>`:'';
+ const hoverText=()=>liked()?T({ru:'Вам понравилось ♥ Нажмите ещё раз, если хотите убрать лайк.',en:'You liked it ♥ Tap again if you want to remove your like.'})
+   :T({ru:'Понравилось оформление портфолио? Поставьте лайк, мне будет приятно.',en:'Like how the portfolio looks? Leave a like, it would make me happy.'});
+ W.classList.toggle('liked',liked());
+ if(WORKER_URL)fetch(WORKER_URL+'/likes').then(r=>r.json()).then(j=>showCount(+j.count||0)).catch(()=>{});
  const onScroll=()=>{W.classList.toggle('show',scrollY>innerHeight*.8)};addEventListener('scroll',onScroll,{passive:true});onScroll();
  const hint=()=>{let seen=false;try{seen=localStorage.getItem('lkhint')==='1';localStorage.setItem('lkhint','1')}catch(e){}
-  if(!seen&&!liked()&&W.classList.contains('show'))say(T({ru:'Нравится, как оформлено портфолио? Поставьте лайк, мне будет приятно это узнать.',en:'Like how the portfolio looks? Tap the heart, I\'d be glad to know.'}),9000)};
+  if(!seen&&!liked()&&W.classList.contains('show'))say(hoverText(),9000)};
  const path=document.getElementById('path');
  if(path&&window.IntersectionObserver){const ho=new IntersectionObserver(([en])=>{if(en.isIntersecting){ho.disconnect();setTimeout(hint,800)}},{threshold:.25});ho.observe(path)}
+ if(matchMedia('(hover:hover)').matches){let hv;
+  btn.addEventListener('mouseenter',()=>{clearTimeout(hv);if(!bub.classList.contains('on')||bub.dataset.k==='h'){bub.dataset.k='h';say(hoverText()+totalLine(),0)}});
+  W.addEventListener('mouseleave',()=>{hv=setTimeout(()=>{if(bub.dataset.k==='h')bub.classList.remove('on')},250)})}
  const burst=()=>{const bx=document.getElementById('lkburst');bx.innerHTML=Array.from({length:8},(_,i)=>{const a=i/8*Math.PI*2;return `<i style="--x:${Math.cos(a)*46}px;--y:${Math.sin(a)*46}px">♥</i>`}).join('');setTimeout(()=>bx.innerHTML='',900)};
- btn.addEventListener('click',async()=>{
-  if(liked()){say(T({ru:'Вы уже оценили портфолио. Спасибо!',en:'You already liked the portfolio. Thank you!'})+(cnt.textContent?` ${T({ru:'Всего лайков:',en:'Total likes:'})} <b>${cnt.textContent}</b>`:''));return}
+ const call=async p=>{const r=await fetch(WORKER_URL+p,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});return r.json()};
+ btn.addEventListener('click',async()=>{bub.dataset.k='c';
+  if(liked()){
+   try{localStorage.removeItem('liked')}catch(e){}
+   W.classList.remove('liked');
+   const sad=T({ru:'Жаль! Надеюсь, что-то вам всё-таки понравилось.',en:'Too bad! I hope you still liked something here.'});
+   if(WORKER_URL){try{const j=await call('/unlike');showCount(+j.count||0)}catch(e){}}
+   say(sad+totalLine());return}
   try{localStorage.setItem('liked','1')}catch(e){}
   W.classList.add('liked');burst();
-  if(!WORKER_URL){say(T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'}));return}
-  try{const r=await fetch(WORKER_URL+'/like',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});const j=await r.json();showCount(j.count);
-   say(`${T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'})} ${T({ru:'Всего лайков:',en:'Total likes:'})} <b>${j.count}</b>`)}
-  catch(e){say(T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'}))}
+  const thx=T({ru:'Спасибо! Мне очень приятно.',en:'Thank you! That means a lot.'});
+  if(WORKER_URL){try{const j=await call('/like');showCount(+j.count||0)}catch(e){}}
+  say(thx+totalLine());
  });
  document.addEventListener('click',e=>{if(!W.contains(e.target))bub.classList.remove('on')});
 }
