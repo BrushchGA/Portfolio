@@ -7,7 +7,15 @@
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="robots" content="noindex">
+<meta name="description" content="Aleksei Brushchenko (Алексей Брущенко): game designer, creative director, product manager, AI-builder. 5 years in mobile development, Team Lead. Games and apps for Android and iOS, built with teams and with AI.">
+<link rel="canonical" href="https://brushchga.github.io/Portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Aleksei Brushchenko · Game designer, product manager, AI-builder">
+<meta property="og:description" content="5 years in mobile development · Team Lead · 300+ projects with teams and with AI · Android, iOS, web.">
+<meta property="og:url" content="https://brushchga.github.io/Portfolio/">
+<meta property="og:image" content="https://brushchga.github.io/Portfolio/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aleksei Brushchenko","alternateName":"Алексей Брущенко","jobTitle":"Game Designer, Product Manager, Creative Director","url":"https://brushchga.github.io/Portfolio/","image":"https://brushchga.github.io/Portfolio/media/photo.webp","sameAs":["https://www.linkedin.com/in/aleksei-brushchenko-915384456/","https://t.me/Brushch_GA"],"knowsAbout":["Game design","Product management","Mobile app development","Android","iOS","Unity","Flutter","Generative AI"]}</script>
 <style>
 @font-face{font-family:'Russo One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/russo-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Russo One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/russo-one-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -292,8 +300,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .boxes{display:flex;flex-wrap:wrap;gap:8px}
 .pill{flex-direction:row;cursor:pointer;position:relative;display:inline-flex}
 .pill input{all:unset;position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.pill span{display:inline-block;padding:9px 13px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#ece6f8;font-size:14px;font-weight:700}
-.pill input:checked+span{background:var(--teal);color:#0b0715;border-color:var(--teal)}
+.pill>span{display:inline-block;padding:9px 13px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#ece6f8;font-size:14px;font-weight:700;transition:border-color .2s,background .2s}
+.pill>span span{padding:0;border:0;background:none}
+.pill input:checked+span{border-color:var(--teal);background:rgba(45,226,208,.14);color:#fff;box-shadow:inset 0 0 0 1px var(--teal)}
+.pill input:checked+span::before{content:'✓ ';color:var(--teal);font-weight:900}
 .pill input:focus-visible+span{outline:3px solid var(--teal);outline-offset:1px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -305,7 +315,7 @@ input[type=date]{color-scheme:dark}
 /* projects */
 #work{background-image:url(media/bg/b6.webp)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.solo{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;font-weight:700;font-size:15px;max-width:52em;border-radius:12px}
+.solo{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;font-weight:400;font-size:16px;color:#e7e0f5;line-height:1.55;max-width:52em;border-radius:12px}
 .solo i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none;margin-top:7px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:800;font-size:14px;cursor:pointer}
@@ -388,7 +398,8 @@ input[type=date]{color-scheme:dark}
 .startbtn{font:inherit;color:var(--pink);background:none;border:0;padding:0 .1em;cursor:pointer;text-shadow:5px 5px 0 #000;animation:startpulse 1.8s ease-in-out infinite;display:inline-block}
 .startbtn:hover{color:var(--gold);animation-duration:.9s}
 @keyframes startpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:16px;margin-top:34px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,320px));justify-content:center;gap:16px;margin-top:34px}
+@media(max-width:1060px){.cards{grid-template-columns:repeat(2,minmax(0,340px))}.cards>.cc:last-child{grid-column:1/-1;justify-self:center;width:min(340px,100%)}}
 .cc{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:12px 14px;padding:16px 18px;text-align:left}
 .cc .ic{width:44px;height:44px}
 .cc small{display:block;color:var(--mute);font-size:13px}
@@ -411,6 +422,20 @@ footer{background:#0b0715;color:var(--mute);text-align:center;font-size:13px;pad
 .modal .opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:15px;cursor:pointer;text-align:left}
 .modal .opt:hover{border-color:var(--gold);background:rgba(255,194,61,.12)}
 .modal .opt i{width:14px;height:14px;border-radius:4px;transform:rotate(45deg);flex:none}
+.btn.keyb{position:relative;background:#14101f;color:var(--gold);border:2px solid var(--gold);box-shadow:4px 4px 0 #000,0 0 18px rgba(255,194,61,.35);overflow:hidden;animation:kglow 2.4s ease-in-out infinite}
+.btn.keyb::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:kshine 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes kglow{50%{box-shadow:4px 4px 0 #000,0 0 30px rgba(255,194,61,.7)}}
+@keyframes kshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media(prefers-reduced-motion:reduce){.btn.keyb,.btn.keyb::after{animation:none}}
+.keym .box{width:min(820px,100%);max-height:calc(100svh - 32px);overflow:auto}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.kblk{padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);border-top:3px solid var(--c)}
+.kblk h4{font:16px "Russo One",sans-serif;color:var(--c);margin:0 0 8px}
+.kblk ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14.5px;line-height:1.5;color:#e7e0f5}
+.kblk li{padding-left:16px;position:relative}.kblk li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--c);transform:rotate(45deg)}
+.kblk b{color:#fff}
+.kacts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:720px){.kgrid{grid-template-columns:1fr}}
 .modal .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:none;color:#fff;font-size:20px;cursor:pointer}
 .lb{position:fixed;inset:0;background:rgba(5,3,10,.92);display:none;place-items:center;z-index:60;padding:20px}
 .lb.on{display:grid}
@@ -481,7 +506,7 @@ h2.rv.in::after{transform:none}
   <h1 class="rv" data-d="left" style="--i:1"><span class="ru">Связываю идеи, людей и технологии в готовый продукт</span><span class="en">I connect ideas, people and technology into finished products</span>
    <span class="tagline ru">Могу быть целой продуктовой командой в одном человеке</span><span class="tagline en">I can be a whole product team in one person</span>
    <span class="name ru">Алексей Брущенко</span><span class="name en">Aleksei Brushchenko</span></h1>
-  <p class="lead rv" data-d="left" style="--i:2"><span class="ru">Придумываю игры и приложения с нуля, проектирую, собираю с помощью ИИ и довожу до релиза. Развиваю существующие продукты, выстраиваю процессы и связываю дизайн, разработку и цели бизнеса.</span><span class="en">I invent games and apps from scratch, design them, build them with AI and take them to release. I grow existing products, build processes and connect design, development and business goals.</span></p>
+  <p class="lead rv" data-d="left" style="--i:2"><span class="ru">Придумываю игры и приложения с нуля, проектирую, собираю с помощью ИИ и довожу до релиза. Развиваю существующие продукты, выстраиваю процессы и связываю дизайн, разработку и цели бизнеса. Готов как к долгой работе над крупным проектом, так и к потоку сменяющихся проектов.</span><span class="en">I invent games and apps from scratch, design them, build them with AI and take them to release. I grow existing products, build processes and connect design, development and business goals. Ready both for long-term work on a large project and for a stream of changing projects.</span></p>
   <div class="hud">
    <div style="--i:0"><b><span data-count="5">5</span> <span class="ru">лет</span><span class="en">years</span></b><small class="ru">в мобильной разработке</small><small class="en">in mobile development</small></div>
    <div style="--i:1"><b><span data-count="200">200</span>+</b><small class="ru">проектов с командами фрилансеров</small><small class="en">projects with freelance teams</small></div>
@@ -491,6 +516,7 @@ h2.rv.in::after{transform:none}
   <div class="ctas rv" data-d="up" style="--i:7">
    <a class="btn" href="#work">▶ <span class="ru">Смотреть проекты</span><span class="en">See projects</span></a>
    <a class="btn alt" href="#benefit"><span class="ru">Чем я полезен</span><span class="en">How I can help</span></a>
+   <button class="btn keyb" id="keybtn" type="button">⚡ <span class="ru">Главное за 30 секунд</span><span class="en">Key facts in 30 seconds</span></button>
   </div>
  </div>
  <figure class="card-photo rv" data-d="tilt" style="--i:2">
@@ -503,7 +529,7 @@ h2.rv.in::after{transform:none}
  <div class="head">
   <div>
    <h2 class="rv" data-d="left"><span class="ru">Выберите <b>уровень</b></span><span class="en">Select a <b>level</b></span></h2>
-   <div class="solo panel rv" data-d="left" style="--i:1"><i></i><span class="ru">Это лишь часть моих проектов, чтобы показать разнообразие. Каждый из них я придумал, задизайнил, разработал и подготовил к публикации сам. Многие делались сразу для Android и iOS.</span><span class="en">This is just a sample of my projects to show the range. I invented, designed, built and prepared each of them for release myself. Many were made for both Android and iOS.</span></div>
+   <div class="solo panel rv" data-d="left" style="--i:1"><i></i><span class="ru">Это лишь часть моих проектов, чтобы показать разнообразие. Каждый из них я придумал, задизайнил, разработал и подготовил к публикации сам. Проекты готовились под разные платформы, в основном под Android и iOS.</span><span class="en">This is just a sample of my projects to show the range. I invented, designed, built and prepared each of them for release myself. Projects were prepared for different platforms, mostly Android and iOS.</span></div>
   </div>
   <div class="chips rv" data-d="right" role="group" aria-label="Filter" id="chips"></div>
  </div>
@@ -561,6 +587,10 @@ h2.rv.in::after{transform:none}
    <span class="ic" style="background:var(--pink)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
    <span><small>Email</small><b class="mail"></b></span>
    <span class="acts"><a class="cbtn main mailto"><span class="ru">Написать</span><span class="en">Write</span></a><button class="cbtn" data-copy="mail"><span class="ru">Копировать</span><span class="en">Copy</span></button></span></div>
+  <div class="cc panel rv" data-d="up" style="--i:4;--c:#0a66c2">
+   <span class="ic" style="background:#0a66c2"><svg width="22" height="22" viewBox="0 0 24 24"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.76-2.05 4.02 0 4.76 2.6 4.76 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4V9.75Z"/></svg></span>
+   <span><small>LinkedIn</small><b>Aleksei Brushchenko</b></span>
+   <span class="acts"><a class="cbtn main" href="https://www.linkedin.com/in/aleksei-brushchenko-915384456/" target="_blank" rel="noopener"><span class="ru">Открыть профиль</span><span class="en">Open profile</span></a></span></div>
  </div></section>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="likew"><div class="lkbub" id="lkbub"></div><div class="lkcol"><button id="likebtn" aria-label="Like"><svg viewBox="0 0 24 24"><path class="hf" d="M12 20.5s-7.5-4.6-9.4-9.6C1.4 7.6 3.6 4.5 6.9 4.5c2 0 3.4 1.1 4.1 2.4.7-1.3 2.1-2.4 4.1-2.4 3.3 0 5.5 3.1 4.3 6.4-1.9 5-9.4 9.6-9.4 9.6Z"/></svg><span class="lkburst" id="lkburst"></span></button><span id="lkcount" aria-label="likes"></span></div></div>
@@ -583,6 +613,12 @@ h2.rv.in::after{transform:none}
  <path d="M7 5 L30 28" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
  <circle cx="38" cy="37" r="3" fill="#fff" opacity=".6"/>
 </svg></div>
+<div class="modal keym" id="keymodal" role="dialog" aria-modal="true" aria-labelledby="kmt"><div class="box panel"><button class="x" id="kmx" aria-label="Close">✕</button>
+ <h3 id="kmt"><span class="ru">Главное обо мне</span><span class="en">Key facts about me</span></h3>
+ <p class="note"><span class="ru">Коротко: опыт, навыки и формат работы. Подробности и проекты дальше на сайте.</span><span class="en">In short: experience, skills and how I work. Details and projects are further down the page.</span></p>
+ <div id="keybody"></div>
+ <div class="kacts"><a class="btn" href="#work" data-kgo>▶ <span class="ru">Смотреть проекты</span><span class="en">See projects</span></a><a class="btn alt" href="#contact" data-kgo><span class="ru">Связаться</span><span class="en">Contact me</span></a></div>
+</div></div>
 <div class="modal" id="startmodal" role="dialog" aria-modal="true" aria-labelledby="smt"><div class="box panel"><button class="x" id="smx" aria-label="Close">✕</button>
  <h3 id="smt"><span class="ru">Что вы хотите предложить?</span><span class="en">What would you like to offer?</span></h3>
  <p class="note"><span class="ru">Выберите вариант, и откроется короткая форма.</span><span class="en">Pick an option and a short form will open.</span></p>
@@ -622,7 +658,7 @@ const PERKS=[
   t:{ru:'Процессы, AI-пайплайн и инструменты',en:'Processes, AI pipeline and tools'},
   b:[{ru:'Встроил ИИ-разработку и ИИ-дизайн в работу отдела: упростил, удешевил и ускорил производство',en:'Built AI development and AI design into the department\'s work: made production simpler, cheaper and faster'},{ru:'Создаю документацию к сложным и повторяющимся процессам, чтобы фиксировать и передавать опыт',en:'Write documentation for complex and recurring processes to capture and pass on experience'},{ru:'Создаю собственные инструменты, если они помогают решить проблемы в работе мне и коллегам',en:'Build my own tools when they help solve problems for me and my colleagues'}],
   w:{ru:'Подхожу к работе с умом: сам нахожу решения и улучшаю процессы вокруг. На меня можно положиться.',en:'I approach work smartly: I find solutions myself and improve the processes around me. You can rely on me.'},
-  r:{ru:'Мои подходы и инструменты позволили делать казуальный проект или основу мидкора за дни вместо месяцев производства',en:'My approaches and tools made it possible to build a casual project or a midcore foundation in days instead of months of production'}},
+  r:{ru:'Сократил производство казуального мобильного приложения с 3+ недель до 2 дней в среднем, а основу мидкора собираю за дни вместо месяцев',en:'Cut casual mobile app production from 3+ weeks to 2 days on average, and I build a midcore foundation in days instead of months'}},
  {c:'var(--gold)',p:'<path d="M12 3 4 6v6c0 4.6 3.4 8.3 8 9 4.6-.7 8-4.4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
   t:{ru:'Производство и контроль качества',en:'Production and quality control'},
   b:[{ru:'Создавал шаблоны ТЗ и описывал технические задания исполнителям',en:'Created spec templates and wrote technical specs for contractors'},{ru:'Мануально тестировал продукты',en:'Tested products manually'},{ru:'Следил за исполнением и сроками, инициировал автоматизацию проверок',en:'Tracked delivery and deadlines, initiated automated checks'},{ru:'Всегда ищу способы оптимизации рабочих процессов',en:'Always look for ways to optimize workflows'},{ru:'Сорванные сроки и ошибки превращал в правила, проверки и проработку новых подходов',en:'Turned missed deadlines and mistakes into rules, checks and new approaches'}],
@@ -637,7 +673,7 @@ const PERKS=[
   t:{ru:'Думаю целями бизнеса',en:'I think in business goals'},
   b:[{ru:'Четыре года B2B-продаж в моём бэкграунде научили понимать, на чём бизнес зарабатывает',en:'Four years of B2B sales in my background taught me how a business makes money'},{ru:'Задаю правильные и неудобные вопросы',en:'Ask the right and the awkward questions'},{ru:'Не просто делаю свою работу: стараюсь, чтобы результат приносил пользу компании и по возможности увеличивал её доход',en:'Don\'t just do my job: I make sure the result benefits the company and, where possible, grows its revenue'}],
   w:{ru:'Понимаю, зачем меня нанимают и с какими болями сталкивается бизнес, поэтому действую не только в своих интересах.',en:'I understand why I\'m hired and what pains the business faces, so I don\'t act only in my own interest.'},
-  r:{ru:'Решения под цели компании',en:'Solutions built around company goals'}},
+  r:{ru:'Решения под цели компании: вдвое снизил затраты на производство приложений',en:'Solutions built around company goals: halved app production costs'}},
  {c:'#3fb6ff',p:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   t:{ru:'Быстро — и вдолгую',en:'Fast — and for the long run'},
   b:[{ru:'Некоторые проекты шли по полгода: менялись требования, приходилось глубже погружаться в тему',en:'Some projects ran for half a year: requirements changed and I had to dig deeper'},{ru:'Свои проекты поддерживаю и дорабатываю спустя годы: настольную игру Survival Racing довёл до конца спустя несколько лет',en:'I support and refine my own projects years later: I finished my board game Survival Racing several years after starting it'},{ru:'Быстро переключаюсь: вёл дизайн и разработку параллельно в среднем с 6–8 фрилансерами, одновременно выполняя задачи руководителя отдела',en:'Switch fast: ran design and development in parallel with 6–8 freelancers on average while handling my department head duties'}],
@@ -674,8 +710,8 @@ const INV=[
 
 const docCard=x=>`<div class="slot panel doc">${icn(x[0],x[1])}<div><h3>${T(x[2])}</h3><p>${T(x[3])}</p></div></div>`;
 const PT=[
- {id:'stats',t:{ru:'Характеристики',en:'Stats'},html:()=>{const card=a=>`<button class="attr panel" aria-expanded="false" style="--c:${a.c}"><span class="hd">${icn(a.c,a.p,22)}<span><h3>${T(a.t)}</h3><span class="gain">▲ ${T(a.r)}</span></span><span class="pl" aria-hidden="true">+</span></span><span class="ab"><div><ul>${a.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></span></button>`,h=Math.ceil(ATTR.length/2);return `<div class="attrs stag"><div class="acol">${ATTR.slice(0,h).map(card).join('')}</div><div class="acol">${ATTR.slice(h).map(card).join('')}</div></div>`}},
  {id:'skills',t:{ru:'Навыки и инструменты',en:'Skills & tools'},html:()=>`<div class="note-card panel">${T({ru:'Код сам не пишу, но понимаю принципы разработки, а пробелы закрываю с помощью ИИ. Постоянно изучаю новое. Ниже — главное, без очевидной базы.',en:'I don\'t write code myself, but I understand development principles and cover the gaps with AI. I keep learning new things. Below are the essentials, without the obvious basics.'})}</div><div class="slots stag">${INV.map(s=>`<div class="slot panel"><h3><i style="background:${s.c}"></i>${T(s.t)}</h3><div class="items">${s.i.map(x=>`<span class="item">${typeof x==='string'?x:T(x)}</span>`).join('')}</div></div>`).join('')}</div>`},
+ {id:'stats',t:{ru:'Характеристики',en:'Stats'},html:()=>{const card=a=>`<button class="attr panel" aria-expanded="false" style="--c:${a.c}"><span class="hd">${icn(a.c,a.p,22)}<span><h3>${T(a.t)}</h3><span class="gain">▲ ${T(a.r)}</span></span><span class="pl" aria-hidden="true">+</span></span><span class="ab"><div><ul>${a.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></span></button>`,h=Math.ceil(ATTR.length/2);return `<div class="attrs stag"><div class="acol">${ATTR.slice(0,h).map(card).join('')}</div><div class="acol">${ATTR.slice(h).map(card).join('')}</div></div>`}},
  {id:'bg',t:{ru:'Бэкграунд',en:'Background'},html:()=>`<div class="slots stag">${[
    ['var(--teal)','<path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/><rect x="2" y="6" width="20" height="12" rx="6"/>',{ru:'5 лет в мобильной разработке',en:'5 years in mobile development'},{ru:'Путь от креатора до Team Lead: игры, приложения, процессы и люди.',en:'From creator to Team Lead: games, apps, processes and people.'}],
    ['var(--orange)','<path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/>',{ru:'4 года B2B-продаж',en:'4 years of B2B sales'},{ru:'Переговоры, выявление потребностей, работа с возражениями. Применяю это в работе: важно не просто сделать то, что просят, а сделать так, чтобы это работало на цели компании.',en:'Negotiation, needs discovery, objection handling. I use them at work: what matters isn\'t just doing what\'s asked, but doing it so it serves the company\'s goals.'}],
@@ -694,7 +730,7 @@ const showP=(id,anim)=>{ptabs.querySelectorAll('.tab').forEach(b=>b.setAttribute
  pbody.querySelectorAll('.attr,.slot,.note-card').forEach((el,i)=>{el.classList.add('rv');el.dataset.d=['flip','left','right'][i%3];el.style.setProperty('--i',i%4);if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));else if(window.__io)window.__io.observe(el)})};
 ptabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showP(b.dataset.t,1)});
 pbody.addEventListener('click',e=>{const a=e.target.closest('.attr');if(a)a.setAttribute('aria-expanded',a.getAttribute('aria-expanded')!=='true')});
-showP('stats');
+showP('skills');
 
 /* ---------- path ---------- */
 const PATH=[
@@ -726,7 +762,7 @@ const BR=[
 const F={
  company:{ru:'Компания или студия',en:'Company or studio',req:1},
  name:{ru:'Ваше имя и должность',en:'Your name and role',req:1},
- contact:{ru:'Email или Telegram',en:'Email or Telegram',req:1},
+ contact:{ru:'Как с вами связаться: почта, Telegram, WhatsApp или другое',en:'How to reach you: email, Telegram, WhatsApp or other',req:1},
  phone:{ru:'Телефон — на всякий случай',en:'Phone, just in case',hint:{ru:'Сначала я напишу в мессенджер или на почту: с международными вакансиями так проще. Телефон пригодится, если контакт не найдётся.',en:'I\'ll write via messenger or email first, which is easier for international roles. The phone helps if I can\'t find your contact.'}},
  link:{ru:'Ссылка на вакансию',en:'Link to the vacancy',url:1},
  role:{ru:'Роль / должность для меня',en:'Role / position for me',req:1},
@@ -892,6 +928,34 @@ offer.addEventListener('click',async e=>{
 function goBranch(id,tab){const btn=tree.querySelector(`[data-id="${id}"]`);if(!btn)return;if(tab){saveDraft();lastTab[id]=tab}
  document.getElementById('branches').scrollIntoView({behavior:'smooth',block:'start'});
  setTimeout(()=>{if(opened.has(id)&&curB===id){renderOffer();offer.classList.add('on')}else unlock(btn)},700);}
+const KEY=[
+ {c:'var(--pink)',t:{ru:'Опыт',en:'Experience'},b:[
+  {ru:'<b>5 лет в мобильной разработке</b> в одной компании: креатор мобильных приложений → руководитель направления iOS → Team Lead (около 3 лет)',en:'<b>5 years in mobile development</b> at one company: mobile app creator → head of the iOS direction → Team Lead (about 3 years)'},
+  {ru:'Вёл 2 отдела: <b>11 человек + 3–7 фрилансеров</b>',en:'Led 2 departments: <b>11 people + 3–7 freelancers</b>'},
+  {ru:'Делал мобильные игры и приложения для <b>Android и iOS</b>, а также утилиты и веб-сервисы',en:'Built mobile games and apps for <b>Android and iOS</b>, plus utilities and web services'},
+  {ru:'<b>200+ проектов</b> с командами фрилансеров как продакт-менеджер и <b>100+ проектов</b>, собранных самостоятельно с ИИ',en:'<b>200+ projects</b> with freelance teams as a product manager and <b>100+ projects</b> built on my own with AI'}]},
+ {c:'var(--gold)',t:{ru:'Результаты',en:'Results'},b:[
+  {ru:'Сократил производство казуального мобильного приложения <b>с 3+ недель до 2 дней</b> в среднем',en:'Cut casual mobile app production <b>from 3+ weeks to 2 days</b> on average'},
+  {ru:'<b>Вдвое снизил затраты</b> компании на производство приложений',en:'<b>Halved</b> the company\'s app production costs'},
+  {ru:'Прототип или небольшой проект с ИИ: <b>от 4 часов до 2 дней</b>',en:'A prototype or small project with AI: <b>from 4 hours to 2 days</b>'},
+  {ru:'Понимаю, как устроены приложения и игры и как строятся процессы. Могу собрать продукт с нуля: с командой или сам с помощью ИИ',en:'I understand how apps and games are built and how the processes work. I can build a product from scratch: with a team or on my own with AI'}]},
+ {c:'var(--teal)',t:{ru:'Навыки',en:'Skills'},b:[
+  {ru:'<b>Движки и стек:</b> Unity, Flutter, Android Native, React, Godot, three.js, PixiJS, Python, JavaScript',en:'<b>Engines & stack:</b> Unity, Flutter, Android Native, React, Godot, three.js, PixiJS, Python, JavaScript'},
+  {ru:'<b>ИИ:</b> Claude, GPT, Cursor, AI-агенты и MCP, генерация изображений, 3D и звука. В новых моделях и сервисах разбираюсь быстро',en:'<b>AI:</b> Claude, GPT, Cursor, AI agents and MCP, image, 3D and sound generation. I get the hang of new models and tools quickly'},
+  {ru:'<b>Процессы:</b> Jira, Confluence, Agile, Scrum, Kanban, найм, обучение, контроль затрат',en:'<b>Process:</b> Jira, Confluence, Agile, Scrum, Kanban, hiring, training, cost control'},
+  {ru:'<b>Бизнес:</b> 4 года B2B-продаж, понимаю цели бизнеса, монетизацию (реклама и покупки) и продуктовую воронку. Аналитикой напрямую не занимался, но понимаю ключевые метрики и на что они влияют',en:'<b>Business:</b> 4 years of B2B sales; I understand business goals, monetization (ads and in-app purchases) and the product funnel. I haven\'t done analytics hands-on, but I understand the key metrics and what drives them'}]},
+ {c:'var(--violet)',t:{ru:'Формат работы',en:'How I work'},b:[
+  {ru:'Крупный проект надолго, поддержка и развитие продукта, переключение между проектами со своей частью работы или небольшие проекты от начала до конца',en:'A large long-term project, product support and growth, switching between projects owning my part, or small projects end to end'},
+  {ru:'<b>Удалённо, гибрид или офис</b>, готов к релокации',en:'<b>Remote, hybrid or office</b>, open to relocation'},
+  {ru:'<b>Высшее образование:</b> менеджмент организации, диплом с апостилем',en:'<b>Higher education:</b> organizational management, apostilled diploma'}]}];
+document.getElementById('keybody').innerHTML=`<div class="kgrid">${KEY.map(k=>`<div class="kblk" style="--c:${k.c}"><h4>${T(k.t)}</h4><ul>${k.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+{const km=document.getElementById('keymodal');let back=null;
+ const open=()=>{back=document.activeElement;km.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('kmx').focus(),50)};
+ const close=()=>{km.classList.remove('on');document.body.style.overflow='';if(back&&back.focus)back.focus({preventScroll:true})};
+ document.getElementById('keybtn').addEventListener('click',open);
+ document.getElementById('kmx').addEventListener('click',close);
+ km.addEventListener('click',e=>{if(e.target===km)close();if(e.target.closest('[data-kgo]'))close()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&km.classList.contains('on'))close()});}
 const sm=document.getElementById('startmodal');
 const closeModal=()=>sm.classList.remove('on');
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const [id,tab]=g.dataset.go.split(':');closeModal();goBranch(id,tab)});
@@ -968,7 +1032,7 @@ const P=[
   d:{ru:'Бесконечные волны врагов: гоняй на боевой машине, защищай территорию и держись до последнего, забрав с собой как можно больше противников.',en:'Endless enemy waves: drive a battle car, defend your territory and hold out as long as you can, taking down as many enemies as possible.'}}
 ];
 
-const CATS=[['all',{ru:'Все',en:'All'}],['game',{ru:'Игры',en:'Games'}],['app',{ru:'Приложения',en:'Apps'}],['ios',{ru:'iOS',en:'iOS'}],['board',{ru:'Настольная',en:'Board game'}],['tool',{ru:'Веб-сервис',en:'Web service'}]];
+const CATS=[['all',{ru:'Все',en:'All'}],['game',{ru:'Игры',en:'Games'}],['app',{ru:'Приложения',en:'Apps'}],['android',{ru:'Android',en:'Android'}],['ios',{ru:'iOS',en:'iOS'}],['board',{ru:'Настольная',en:'Board game'}],['tool',{ru:'Веб-сервис',en:'Web service'}]];
 const TYPE={game:{ru:'Игра',en:'Game'},app:{ru:'Приложение',en:'App'},board:{ru:'Настольная игра',en:'Board game'},tool:{ru:'Веб-сервис',en:'Web service'}};
 const PL={android:'Android',ios:'iOS',web:'Web',board:{ru:'Настолка',en:'Tabletop'}};
 const chips=document.getElementById('chips'),lv=document.getElementById('lvls'),st=document.getElementById('stage');
@@ -977,7 +1041,7 @@ let filter='all',cur=P[0].id;
 const icon=p=>p.icon||`media/${p.s}_icon.webp`;
 const shots=p=>p.shots||Array.from({length:p.k},(_,i)=>`media/${p.s}_s${i+1}.webp`);
 const plName=p=>{const x=PL[p.pl];return typeof x==='string'?x:T(x)};
-const match=p=>filter==='all'||p.t===filter||(filter==='ios'&&p.pl==='ios');
+const match=p=>filter==='all'||p.t===filter||((filter==='ios'||filter==='android')&&p.pl===filter);
 function renderLevels(){
  const list=P.filter(match);
  if(!list.some(p=>p.id===cur))cur=list[0].id;
@@ -1005,7 +1069,7 @@ function renderStage(){
  const p=P.find(x=>x.id===cur);
  const wide=p.land||p.web;
  st.className='stage'+(wide?' wide':'');
- st.style.backgroundImage=`url(media/bg/${p.bg}.webp)`;
+ st.style.backgroundImage='none';
  const vid=`<video src="media/${p.s}.mp4" autoplay muted loop playsinline preload="auto"></video>`;
  const dev=p.web?`<div class="mon"><div class="scr">${vid}</div><div class="stand"></div></div>`:p.pl==='ios'?`<div class="iphone"><div class="scr">${vid}</div></div>`:`<div class="droid${p.land?' land':''}">${vid}</div>`;
  const ban=(p.banner===null||(!p.banner&&!p.b))?'':`<img class="banner" src="${p.banner||`media/${p.s}_${p.b}.webp`}" alt="${p.n}">`;
