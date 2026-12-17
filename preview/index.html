@@ -377,7 +377,12 @@ input[type=date]{color-scheme:dark}
 .lvl[aria-selected=true] img{box-shadow:0 0 0 3px var(--night),0 0 0 6px var(--gold),0 10px 24px -6px rgba(255,194,61,.6);transform:translateY(-4px) scale(1.04)}
 .lvl:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:12px}
 .stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);margin-top:6px;background:#000 center/cover no-repeat}
-.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,22,.45),rgba(12,8,22,.8) 55%,rgba(12,8,22,.9))}
+.stage{background:#140c26;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 80px -30px var(--ac,#9b7bff)}
+.stage>.sbg{position:absolute;inset:-60px;background:var(--sb) center/cover no-repeat;filter:blur(30px) brightness(.62) saturate(1.35);transform:scale(1.08);animation:sbin .6s ease both;pointer-events:none}
+@keyframes sbin{from{opacity:0}}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(70% 90% at 22% 45%,color-mix(in srgb,var(--ac,#9b7bff) 26%,transparent),transparent 70%),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--ac,#9b7bff) 14%,transparent),transparent 70%),linear-gradient(90deg,rgba(14,9,28,.35),rgba(14,9,28,.55) 55%,rgba(14,9,28,.7))}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px color-mix(in srgb,var(--ac,#9b7bff) 30%,transparent)}
+.stage>.st-in,.stage>.strip-wrap{position:relative;z-index:2}
 .st-in{position:relative;padding:clamp(18px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center}
 .wide .st-in{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 .info{display:flex;flex-direction:column;gap:16px}
@@ -1124,7 +1129,7 @@ function renderStage(){
  const p=P.find(x=>x.id===cur);
  const wide=p.land||p.web;
  st.className='stage'+(wide?' wide':'');
- st.style.backgroundImage='none';
+ st.style.backgroundImage='none';const AC=['#ff4fa3','#2de2d0','#ffc23d','#9b7bff','#ff8a3d','#3fb6ff'];st.style.setProperty('--ac',AC[P.indexOf(p)%AC.length]);
  const vid=`<video src="../media/${p.s}.mp4" autoplay muted loop playsinline preload="auto"></video>`;
  const dev=p.web?`<div class="mon"><div class="scr">${vid}</div><div class="stand"></div></div>`:p.pl==='ios'?`<div class="iphone"><div class="scr">${vid}</div></div>`:`<div class="droid${p.land?' land':''}">${vid}</div>`;
  const ban=(p.banner===null||(!p.banner&&!p.b))?'':`<img class="banner" src="${p.banner||`../media/${p.s}_${p.b}.webp`}" alt="${p.n}">`;
@@ -1139,7 +1144,7 @@ function renderStage(){
  const sh=shots(p);
  const cls=p.strip||(p.pl==='ios'?'tall':'');
  const strip=`<div class="strip-wrap"><div class="strip-box"><button class="side l" data-d="-1" aria-label="Back">‹</button><div class="strip ${cls}" id="strip">${sh.map((s,i)=>`<img src="${s}" alt="${p.n} ${i+1}" loading="lazy" draggable="false">`).join('')}</div><button class="side r" data-d="1" aria-label="Next">›</button></div></div>`;
- st.innerHTML=`<div class="st-in">${dev}${wide?`<div class="info">${info.replace('<div class="info">','<div style="display:contents">')}${ban}</div>`:info}</div>${strip}`;
+ st.innerHTML=`<div class="sbg" style="--sb:url(../media/bg/${p.bg||'b15'}.webp)"></div><div class="st-in">${dev}${wide?`<div class="info">${info.replace('<div class="info">','<div style="display:contents">')}${ban}</div>`:info}</div>${strip}`;
  st.classList.remove('pop');void st.offsetWidth;st.classList.add('pop');
  const s=document.getElementById('strip');makeDrag(s,st.querySelector('.side.l'),st.querySelector('.side.r'));
  const v=st.querySelector('video');if(vio)vio.disconnect();
