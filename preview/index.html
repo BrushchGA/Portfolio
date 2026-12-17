@@ -50,9 +50,11 @@ h2 b{color:var(--pink);font-weight:400}
 a{color:inherit}
 button{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto}
-.band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px);background:var(--night) center/cover no-repeat}
-.band::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,12,31,.94),rgba(18,12,31,.72) 40%,rgba(18,12,31,.94))}
-.band>.wrap{position:relative}
+.band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px);background:var(--night)}
+.bgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bgl>i{position:sticky;top:0;display:block;height:100vh;height:100lvh;background:var(--bg,none) center/cover no-repeat}
+.band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,12,31,.94),rgba(18,12,31,.72) 40%,rgba(18,12,31,.94))}
+.band>.wrap{position:relative;z-index:2}
 .sub{color:var(--mute);margin:14px 0 0;max-width:48em;font-size:17px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:20px}
 .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;box-shadow:3px 3px 0 #000;flex:none}
@@ -79,7 +81,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .lang-menu li small{color:var(--mute);font-weight:800}
 
 /* hero */
-.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;background-image:url(../media/bg/b2.webp)}
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;--bg:url(../media/bg/b2.webp)}
 .hero::before{background:linear-gradient(90deg,rgba(18,12,31,.95) 0,rgba(18,12,31,.78) 45%,rgba(18,12,31,.35)),linear-gradient(0deg,var(--night) 0,transparent 30%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center;width:100%}
 .roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
@@ -108,11 +110,21 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .card-photo figcaption em{font:800 12px Manrope,sans-serif;font-style:normal;color:#fff;background:var(--pink);padding:4px 8px;border-radius:6px;white-space:nowrap}
 
 /* benefit */
-#benefit{background-image:url(../media/bg/b5.webp)}
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:36px}
-.perk{padding:24px}
-.perk .ic{margin-bottom:16px}
-.perk h3{font-size:21px;margin-bottom:10px}
+#benefit{--bg:url(../media/bg/b5.webp)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:36px;align-items:start}
+.perk{padding:0;transition:border-color .25s}
+.pk-hd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;padding:20px 22px;cursor:pointer}
+.pk-hd:focus-visible{outline:3px solid var(--teal);outline-offset:-3px;border-radius:inherit}
+.pk-hd .ic{flex:none;margin:0}
+.perk h3{font-size:19px;margin:0;flex:1}
+.pk-ch{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font:900 18px/1 Manrope,sans-serif;font-style:normal;color:var(--c);transition:transform .3s}
+.pk-hd[aria-expanded=true] .pk-ch{transform:rotate(45deg);border-color:var(--c)}
+.perk:has(.pk-hd[aria-expanded=true]){border-color:var(--c)}
+.pk-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.pk-body>div{overflow:hidden;min-height:0;padding:0 22px}
+.pk-hd[aria-expanded=true]+.pk-body{grid-template-rows:1fr}
+.pk-hd[aria-expanded=true]+.pk-body>div{padding-bottom:22px}
+.pk-body .win{margin-top:0}
 .perk p{margin:0;color:var(--mute);font-size:15.5px}
 .morebtn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:38px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer}
 .morebtn:hover{border-color:var(--gold);color:var(--gold)}
@@ -130,7 +142,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .res{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-weight:800;font-size:14px;color:var(--gold)}
 
 /* profile */
-#profile{background-image:url(../media/bg/b1.webp)}
+#profile{--bg:url(../media/bg/b1.webp)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tab{min-height:46px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:rgba(18,12,31,.8);color:#fff;font-weight:800;font-size:15px;cursor:pointer;transition:transform .15s}
 .tab:hover{transform:translateY(-2px)}
@@ -174,7 +186,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .cta-band p{margin:8px 0 0;color:#ece6f8;max-width:38em}
 
 /* path */
-#path{background-image:url(../media/bg/b8.webp)}
+#path{--bg:url(../media/bg/b4.webp)}
 .lvpath{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr) 64px minmax(0,1fr);align-items:start;margin-top:36px}
 .lv{padding:24px;position:relative}
 .badge{display:inline-flex;align-items:center;gap:8px;font:15px "Russo One",sans-serif;color:#0b0715;background:var(--gold);padding:6px 12px;border-radius:10px;box-shadow:3px 3px 0 #000}
@@ -247,6 +259,9 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 /* offer panel */
 .offer{display:none;margin-top:18px;padding:clamp(18px,3vw,32px);border-color:rgba(45,226,208,.5)}
 .offer.on{display:block;animation:pop .45s cubic-bezier(.2,.9,.3,1.15)}
+.offer{position:relative}
+.ofx{float:right;margin:0 0 10px 12px;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:800 13px Manrope,sans-serif;cursor:pointer}
+.ofx:hover{border-color:var(--teal)}
 .offer h3{font-size:clamp(22px,2.6vw,30px)}
 .offer .intro{color:#ece6f8;margin:10px 0 18px;max-width:52em}
 .direct{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
@@ -314,7 +329,7 @@ input[type=date]{color-scheme:dark}
 .copy{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:none;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
 
 /* projects */
-#work{background-image:url(../media/bg/b6.webp)}
+#work{--bg:url(../media/bg/b15.webp)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
 .solo{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;font-weight:400;font-size:16px;color:#e7e0f5;line-height:1.55;max-width:52em;border-radius:12px}
 .solo i{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);flex:none;margin-top:7px}
@@ -393,7 +408,7 @@ input[type=date]{color-scheme:dark}
 .side[disabled]:hover{background:rgba(18,12,31,.9)}
 
 /* contact */
-#contact{background-image:url(../media/bg/b3.webp);text-align:center}
+#contact{--bg:url(../media/bg/b3.webp);text-align:center}
 #contact::before{background:linear-gradient(180deg,var(--night),rgba(18,12,31,.6) 45%,rgba(18,12,31,.88))}
 .press{font-size:clamp(38px,7vw,88px);text-shadow:5px 5px 0 #000}
 .startbtn{font:inherit;color:var(--pink);background:none;border:0;padding:0 .1em;cursor:pointer;text-shadow:5px 5px 0 #000;animation:startpulse 1.8s ease-in-out infinite;display:inline-block}
@@ -682,7 +697,8 @@ const PERKS=[
   r:{ru:'Поддержка и развитие продукта',en:'Product support and growth'}}
 ];
 
-document.getElementById('perks').innerHTML=PERKS.map((p,i)=>`<div class="perk panel rv" data-d="flip" style="--i:${i%3}">${icn(p.c,p.p)}<h3>${T(p.t)}</h3><div class="win"><b>${T({ru:'Ваша выгода',en:'Your benefit'})}</b>${T(p.w)}</div><div class="res">▲ ${T(p.r)}</div><button class="morebtn" aria-expanded="false"><span class="ru">Подробнее</span><span class="en">Details</span><i>+</i></button><ul class="pl-list fold">${p.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('perks').innerHTML=PERKS.map((p,i)=>`<div class="perk panel rv" data-d="flip" style="--i:${i%3};--c:${p.c}"><button class="pk-hd" type="button" aria-expanded="false">${icn(p.c,p.p)}<h3>${T(p.t)}</h3><i class="pk-ch" aria-hidden="true">+</i></button><div class="pk-body"><div><div class="win"><b>${T({ru:'Ваша выгода',en:'Your benefit'})}</b>${T(p.w)}</div><div class="res">▲ ${T(p.r)}</div><button class="morebtn" aria-expanded="false"><span class="ru">Подробнее</span><span class="en">Details</span><i>+</i></button><ul class="pl-list fold">${p.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div></div>`).join('');
+document.getElementById('perks').addEventListener('click',e=>{const h=e.target.closest('.pk-hd');if(!h)return;h.setAttribute('aria-expanded',h.getAttribute('aria-expanded')!=='true')});
 
 /* ---------- profile ---------- */
 const ATTR=[
@@ -771,7 +787,7 @@ const F={
  product:{ru:'Продукт или проект: что это и о чём',en:'Product or project: what it is and what it\'s about',req:1,area:1},
  format:{ru:'Формат работы, который вы предлагаете',en:'Work format you offer',opts:[{ru:'Удалённо',en:'Remote'},{ru:'Гибрид',en:'Hybrid'},{ru:'Офис',en:'On-site'},{ru:'Релокация',en:'Relocation'},{ru:'Проектная работа',en:'Project-based'}],check:{name:'official',ru:'Трудовой договор (официальное трудоустройство)',en:'Employment contract (official employment)'}},
  salary:{ru:'Вилка / бюджет',en:'Salary range / budget',radio:{name:'tax',opts:[{ru:'до вычета налогов',en:'before tax'},{ru:'на руки',en:'after tax'}]}},
- bonus:{ru:'Бонусы и условия',en:'Benefits and terms',list:[{ru:'Медстраховка',en:'Health insurance'},{ru:'Оплачиваемый отпуск',en:'Paid vacation'},{ru:'Обучение и курсы',en:'Training & courses'},{ru:'Техника для работы',en:'Work equipment'},{ru:'Помощь с релокацией',en:'Relocation support'},{ru:'Гибкий график',en:'Flexible hours'},{ru:'Опцион / доля',en:'Equity / options'},{ru:'Премии',en:'Bonuses'}]},
+ bonus:{ru:'Бонусы и условия',en:'Benefits and terms',list:[{ru:'Медстраховка',en:'Health insurance'},{ru:'Оплачиваемый отпуск',en:'Paid vacation'},{ru:'Обучение и курсы',en:'Training & courses'},{ru:'Техника для работы',en:'Work equipment'},{ru:'Помощь с релокацией',en:'Relocation support'},{ru:'Гибкий график',en:'Flexible hours'},{ru:'Опцион / доля',en:'Equity / options'},{ru:'Премии',en:'Bonuses'},{ru:'Бонус за подписание контракта (sign-on bonus)',en:'Sign-on bonus'}]},
  when:{ru:'Желаемая дата собеседования',en:'Preferred interview date',when:1},
  msg:{ru:'Пара слов о задаче / работе',en:'A few words about the task / job',req:1,area:1}
 };
@@ -829,7 +845,7 @@ function renderOffer(){
    <form id="frm" novalidate><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">${SETS[curTab].map(field).join('')}
    <div class="full">${TS_SITEKEY?'<div class="tsbox" id="tsbox"></div>':''}<div class="err" id="ferr"></div><p class="note privacy">${T({ru:'Данные из формы приходят только мне и используются только для ответа на заявку.',en:'Form data is sent only to me and is used only to reply to your request.'})}</p><button class="btn" type="submit">➤ ${T({ru:'Отправить',en:'Send'})}</button> <span class="note">${T({ru:'* обязательные поля',en:'* required'})}</span></div></form>`;
  }
- offer.innerHTML=`<h3 style="color:${b.c}">${T(b.t)}</h3><p class="intro">${T(b.intro)}</p>${b.learn?'':direct}${body}<div class="done" id="done"></div>`;
+ offer.innerHTML=`<button class="ofx" id="ofx" type="button" aria-label="Close">✕ ${T({ru:'Свернуть',en:'Collapse'})}</button><h3 style="color:${b.c}">${T(b.t)}</h3><p class="intro">${T(b.intro)}</p>${b.learn?'':direct}${body}<div class="done" id="done"></div>`;
  loadDraft();
  startT=Date.now();
  if(TS_SITEKEY)mountTs();
@@ -840,6 +856,12 @@ async function mountTs(){tsToken='';const box=document.getElementById('tsbox');i
  try{await loadTs();if(!document.body.contains(box))return;tsId=turnstile.render(box,{sitekey:TS_SITEKEY,theme:'dark',callback:t=>{tsToken=t},'expired-callback':()=>{tsToken=''},'error-callback':()=>{tsToken=''}})}catch(x){tsFailed=true;box.remove()}}
 function resetTs(){tsToken='';try{if(window.turnstile&&tsId!=null)turnstile.reset(tsId)}catch(x){}}
 offer.addEventListener('input',saveDraft);offer.addEventListener('change',saveDraft);
+const wasSent=id=>{try{return !!localStorage.getItem('sent_'+id)}catch(e){return false}};
+tree.querySelectorAll('.node').forEach(n=>{if(wasSent(n.dataset.id)){n.classList.add('open');opened.add(n.dataset.id)}});
+offer.addEventListener('click',e=>{if(!e.target.closest('#ofx'))return;
+ saveDraft();offer.classList.remove('on');const id=curB,btn=tree.querySelector(`[data-id="${id}"]`);
+ if(btn){btn.setAttribute('aria-expanded','false');if(!wasSent(id)){btn.classList.remove('open');opened.delete(id)}}
+ (btn||tree).scrollIntoView({behavior:'smooth',block:'center'})});
 function unlock(btn){
  const id=btn.dataset.id;
  tree.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-expanded',n===btn));
@@ -929,6 +951,7 @@ offer.addEventListener('click',async e=>{
 function goBranch(id,tab){const btn=tree.querySelector(`[data-id="${id}"]`);if(!btn)return;if(tab){saveDraft();lastTab[id]=tab}
  document.getElementById('branches').scrollIntoView({behavior:'smooth',block:'start'});
  setTimeout(()=>{if(opened.has(id)&&curB===id){renderOffer();offer.classList.add('on')}else unlock(btn)},700);}
+document.querySelectorAll('.band').forEach(b=>{const l=document.createElement('div');l.className='bgl';l.setAttribute('aria-hidden','true');l.innerHTML='<i></i>';b.prepend(l)});
 const KEY=[
  {c:'var(--pink)',t:{ru:'Опыт',en:'Experience'},b:[
   {ru:'<b>5 лет в мобильной разработке</b> в одной компании: креатор мобильных приложений → руководитель направления iOS → Team Lead (около 3 лет)',en:'<b>5 years in mobile development</b> at one company: mobile app creator → head of the iOS direction → Team Lead (about 3 years)'},
@@ -1028,6 +1051,13 @@ const P=[
   d:{ru:'Мой веб-сервис для нарезки и обработки картинок и создания ассетов. Из одной картинки собирает целый UI-кит для игр и приложений и экономит токены в ваших AI-инструментах. Подключается к агентам через собственный MCP-сервер.',en:'My own web service for slicing and processing images and creating assets. Turns a single image into a full UI kit for games and apps and saves tokens in your AI tools. Connects to agents through its own MCP server.'},
   f:{ru:['Нарезка UI-кита на ассеты','Конвертация форматов','Удаление фона','Обрезка и ретушь','Иконки и палитра','Текст с картинки'],en:['UI kit → separate assets','Format conversion','Background removal','Crop and retouch','Icons and palette','Text from image']},
   sh:{ru:'Интерфейс',en:'Interface'}},
+ {id:'eat-plan',s:'eat_plan',n:'Eat Plan',t:'tool',pl:'web',bg:'b9',web:1,banner:null,
+  shots:['eat_plan_s1','eat_plan_s2','eat_plan_s3','eat_plan_s4','eat_plan_s5'].map(n=>`../media/${n}.webp`),strip:'web',
+  role:{ru:'Идея · дизайн · разработка · тестирование',en:'Idea · design · development · testing'},
+  g:{ru:['Питание','Рецепты','Планирование'],en:['Nutrition','Recipes','Planning']},
+  d:{ru:'Веб-приложение для планирования питания, которое я сделал для своей семьи. Разбирает книги рецептов на отдельные блюда, составляет меню на нужный период под цели каждого профиля и выбранный сценарий питания, считает калории и БЖУ, ведёт дневник и статистику. Из меню сразу собирается список покупок, где одинаковые продукты суммируются по весу. Для готовки есть пошаговый план с таймерами и заметками, а самые частые функции перенесены на телефон.',en:'A meal planning web app I built for my family. It splits recipe books into separate dishes, builds a menu for any period around each profile\'s goals and the chosen eating scenario, counts calories and macros, and keeps a food diary with statistics. The menu turns straight into a shopping list where identical products are summed by weight. For cooking there is a step-by-step plan with timers and notes, and the most frequent features are also available on the phone.'},
+  f:{ru:['Рецепты из книг, фото и интернета','Меню под цели и сценарии','Несколько профилей с их пожеланиями','Калории и БЖУ','Дневник питания и статистика','Список покупок с суммой по весу','План готовки с таймерами и заметками','Версия для телефона'],en:['Recipes from books, photos and the web','Menus for goals and scenarios','Several profiles with their preferences','Calories and macros','Food diary and statistics','Shopping list summed by weight','Cooking plan with timers and notes','Phone version']},
+  sh:{ru:'Интерфейс',en:'Interface'}},
  {id:'ride-and-crash',s:'ride_and_crash',n:'Ride And Crash',t:'game',pl:'android',bg:'b4',b:'header',k:8,land:1,
   g:{ru:['Экшен','Выживание','Волны врагов'],en:['Action','Survival','Enemy waves']},
   d:{ru:'Бесконечные волны врагов: гоняй на боевой машине, защищай территорию и держись до последнего, забрав с собой как можно больше противников.',en:'Endless enemy waves: drive a battle car, defend your territory and hold out as long as you can, taking down as many enemies as possible.'}}
@@ -1092,11 +1122,14 @@ function renderStage(){
  vio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const pr=v.play();if(pr)pr.catch(()=>{})}else v.pause()}),{threshold:.1});vio.observe(v);
 }
 function pick(id){cur=id;lv.querySelectorAll('.lvl').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));renderStage();try{history.replaceState(null,'','#'+id)}catch(e){}}
-lv.addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b)pick(b.dataset.id)});
+function revealStage(anchor){requestAnimationFrame(()=>{const r=st.getBoundingClientRect();if(r.top<innerHeight*.55)return;
+ const nav=(document.querySelector('nav')||{}).offsetHeight||64;const y=anchor.getBoundingClientRect().top+scrollY-nav-14;
+ scrollTo({top:Math.min(y,r.top+scrollY-nav-14),behavior:'smooth'})})}
+lv.addEventListener('click',e=>{const b=e.target.closest('.lvl');if(b){pick(b.dataset.id);revealStage(lv)}});
 const lvBox=lv.parentElement,lvUpd=makeDrag(lv,lvBox.querySelector('.side.l'),lvBox.querySelector('.side.r'));
 lvBox.querySelectorAll('.side').forEach(b=>b.addEventListener('click',()=>stepTo(lv,+b.dataset.lv)));
 chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;filter=c.dataset.f;
- chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderLevels();renderStage();lv.scrollLeft=0;setTimeout(lvUpd,50);});
+ chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));renderLevels();renderStage();lv.scrollLeft=0;setTimeout(lvUpd,50);revealStage(chips);});
 st.addEventListener('click',e=>{
  const a=e.target.closest('.side');
  if(a){stepTo(document.getElementById('strip'),+a.dataset.d);return}
