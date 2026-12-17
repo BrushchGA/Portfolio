@@ -51,7 +51,7 @@ a{color:inherit}
 button{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px);background:var(--night)}
-.bgl{position:absolute;inset:0;clip-path:inset(0);pointer-events:none;z-index:0}
+.bgl{position:absolute;inset:0;overflow:clip;clip-path:inset(0);pointer-events:none;z-index:0}
 .bgl>i{position:sticky;top:0;display:block;height:100vh;height:100lvh;background:var(--bg,none) center/cover no-repeat}
 .band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,12,31,.94),rgba(18,12,31,.72) 40%,rgba(18,12,31,.94))}
 .band>.wrap{position:relative;z-index:2}
@@ -181,6 +181,12 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .attr h3{font-size:17px}
 .attr .gain{display:block;font:800 13px Manrope,sans-serif;color:var(--gold);margin-top:4px}
 .attr .pl{margin-left:auto;width:30px;height:30px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font:20px/1 Manrope,sans-serif;transition:transform .25s;flex:none}
+.attr .pl{position:relative}
+.attr[aria-expanded=false] .pl{color:var(--gold);border-color:rgba(255,194,61,.55);animation:plpulse 2.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.3s)}
+.attr[aria-expanded=false] .pl::after{content:"";position:absolute;inset:-2px;border-radius:10px;border:1.5px solid var(--gold);animation:plring 2.6s ease-out infinite;animation-delay:calc(var(--i,0)*.3s);pointer-events:none}
+.attr:hover .pl{background:rgba(255,194,61,.2)}
+@keyframes plpulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 10px rgba(255,194,61,.5)}}
+@keyframes plring{0%{transform:scale(1);opacity:.6}70%,100%{transform:scale(1.45);opacity:0}}
 .attr[aria-expanded=true] .pl{transform:rotate(45deg);background:var(--gold);color:#0b0715;border-color:var(--gold)}
 .attr .ab{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
 .attr .ab>div{overflow:hidden;min-height:0}
