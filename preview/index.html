@@ -51,7 +51,7 @@ a{color:inherit}
 button{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{position:relative;padding:clamp(56px,7vw,110px) max(5vw,16px);background:var(--night)}
-.bgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bgl{position:absolute;inset:0;clip-path:inset(0);pointer-events:none;z-index:0}
 .bgl>i{position:sticky;top:0;display:block;height:100vh;height:100lvh;background:var(--bg,none) center/cover no-repeat}
 .band::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,12,31,.94),rgba(18,12,31,.72) 40%,rgba(18,12,31,.94))}
 .band>.wrap{position:relative;z-index:2}
@@ -151,6 +151,24 @@ nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,16px)}
 .pbody{margin-top:22px}
 .pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.15) both}
 @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+/* hints: expandable controls */
+.pk-ar{flex:none;margin-left:auto;font-style:normal;font-weight:900;font-size:21px;line-height:1;color:var(--c);opacity:.9;animation:arnudge 1.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.18s)}
+.pk-hd[aria-expanded=false] .pk-ch{width:38px;height:38px;font-size:22px;color:#fff;background:color-mix(in srgb,var(--c) 30%,transparent)}
+@keyframes arnudge{0%,100%{transform:translateX(-5px);opacity:.35}55%{transform:translateX(3px);opacity:1}}
+.pk-ch{position:relative}
+.pk-hd[aria-expanded=false] .pk-ch{border-color:var(--c);animation:chpulse 2s ease-in-out infinite;animation-delay:calc(var(--i,0)*.18s)}
+.pk-hd[aria-expanded=false] .pk-ch::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--c);animation:ring 2s ease-out infinite;animation-delay:calc(var(--i,0)*.18s);pointer-events:none}
+.pk-hd[aria-expanded=true] .pk-ar{display:none}
+.pk-hd:hover .pk-ch{background:var(--c);color:#14092a}
+@keyframes chpulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 14px 1px var(--c)}}
+@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.morebtn[aria-expanded=false]{animation:mbglow 2.4s ease-in-out infinite}
+.morebtn[aria-expanded=false] i{animation:mbplus 2.4s ease-in-out infinite;display:inline-block}
+@keyframes mbglow{0%,100%{border-color:var(--line);box-shadow:none}50%{border-color:var(--gold);box-shadow:0 0 12px rgba(255,194,61,.45)}}
+@keyframes mbplus{0%,100%{transform:none;color:inherit}50%{transform:scale(1.35);color:var(--gold)}}
+.node:not(.open):not(.busy) .lock{animation:lkhint 3s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s)}
+@keyframes lkhint{0%,70%,100%{transform:none}78%{transform:translateY(-4px) rotate(-8deg)}86%{transform:translateY(0) rotate(6deg)}93%{transform:rotate(-3deg)}}
+
 .stag>.x{}
 .stag>*:nth-child(2){animation-delay:.06s}.stag>*:nth-child(3){animation-delay:.12s}.stag>*:nth-child(4){animation-delay:.18s}.stag>*:nth-child(5){animation-delay:.24s}.stag>*:nth-child(6){animation-delay:.3s}.stag>*:nth-child(7){animation-delay:.36s}
 .attrs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
@@ -697,7 +715,7 @@ const PERKS=[
   r:{ru:'Поддержка и развитие продукта',en:'Product support and growth'}}
 ];
 
-document.getElementById('perks').innerHTML=PERKS.map((p,i)=>`<div class="perk panel rv" data-d="flip" style="--i:${i%3};--c:${p.c}"><button class="pk-hd" type="button" aria-expanded="false">${icn(p.c,p.p)}<h3>${T(p.t)}</h3><i class="pk-ch" aria-hidden="true">+</i></button><div class="pk-body"><div><div class="win"><b>${T({ru:'Ваша выгода',en:'Your benefit'})}</b>${T(p.w)}</div><div class="res">▲ ${T(p.r)}</div><button class="morebtn" aria-expanded="false"><span class="ru">Подробнее</span><span class="en">Details</span><i>+</i></button><ul class="pl-list fold">${p.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div></div>`).join('');
+document.getElementById('perks').innerHTML=PERKS.map((p,i)=>`<div class="perk panel rv" data-d="flip" style="--i:${i%3};--c:${p.c}"><button class="pk-hd" type="button" aria-expanded="false">${icn(p.c,p.p)}<h3>${T(p.t)}</h3><i class="pk-ar" aria-hidden="true">➜</i><i class="pk-ch" aria-hidden="true">+</i></button><div class="pk-body"><div><div class="win"><b>${T({ru:'Ваша выгода',en:'Your benefit'})}</b>${T(p.w)}</div><div class="res">▲ ${T(p.r)}</div><button class="morebtn" aria-expanded="false"><span class="ru">Подробнее</span><span class="en">Details</span><i>+</i></button><ul class="pl-list fold">${p.b.map(x=>`<li>${T(x)}</li>`).join('')}</ul></div></div></div>`).join('');
 document.getElementById('perks').addEventListener('click',e=>{const h=e.target.closest('.pk-hd');if(!h)return;h.setAttribute('aria-expanded',h.getAttribute('aria-expanded')!=='true')});
 
 /* ---------- profile ---------- */
@@ -799,7 +817,7 @@ const SETS={
 const lastTab={team:'vac',grow:'project',turnkey:'project'};
 const drafts={};
 const tree=document.getElementById('tree'),offer=document.getElementById('offer');
-tree.innerHTML=BR.map(b=>`<button class="node" style="--c:${b.c}" data-id="${b.id}" aria-expanded="false" aria-controls="offer"><div class="lock">${lockSvg}</div><h4>${T(b.t)}</h4><p>${T(b.s)}</p></button>`).join('');
+tree.innerHTML=BR.map((b,bi)=>`<button class="node" style="--c:${b.c};--i:${bi}" data-id="${b.id}" aria-expanded="false" aria-controls="offer"><div class="lock">${lockSvg}</div><h4>${T(b.t)}</h4><p>${T(b.s)}</p></button>`).join('');
 function drawWires(){const w=document.getElementById('wires'),bw=document.getElementById('bwrap'),f=document.getElementById('fork');if(!w||getComputedStyle(w).display==='none')return;
  const W=bw.offsetWidth,cx=W/2,y0=f.offsetTop,ys=y0+f.offsetHeight+16,r=14,nodes=[...tree.children];
  const xs=nodes.map(n=>({x:tree.offsetLeft+n.offsetLeft+n.offsetWidth/2,y:tree.offsetTop+n.offsetTop,c:n.style.getPropertyValue('--c')}));
